@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0f12"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GymMates"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>GymMates · Tu compañero de entreno</title>
 <style>
-:root{--bg:#0b0f12;--fg:#f4f7f9;--mut:#9aabb7;--c:#c6ff3d;--o:#ff7a1a;--card:#151c22;--bd:#2a3640;color-scheme:dark;--ff:'Inter','Segoe UI Variable','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif}
+:root{--bg:#0b0f12;--fg:#f4f7f9;--mut:#9aabb7;--c:#c6ff3d;--o:#ff7a1a;--card:#151c22;--bd:#2a3640;color-scheme:dark;--sf:Georgia,'Iowan Old Style','Palatino Linotype','Noto Serif','Times New Roman',serif;--ff:'Inter','Segoe UI Variable','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--fg);font:500 17px/1.5 var(--ff);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;color:var(--fg);font:600 17px/1.5 var(--ff);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 .blob{position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(80px);opacity:.3;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
 .b1{background:var(--c);top:-120px;left:-100px}.b2{background:var(--o);bottom:-140px;right:-120px;animation-delay:-6s}
 @keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
@@ -14,8 +14,8 @@ body{margin:0;min-height:100vh;color:var(--fg);font:500 17px/1.5 var(--ff);backg
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #a{max-width:560px;margin:0 auto;padding:16px 16px 40px}
-h1,h2,h3,.logo{font-family:var(--ff);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:0}
-h1{font-size:clamp(40px,11vw,60px);margin:14px 0 14px}h1 span{color:var(--c)}h2{font-size:32px;margin:10px 0 16px}h3{font-size:22px;margin:22px 0 10px}
+h1,h2,h3,.logo,.nm{font-family:var(--sf);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(42px,12vw,64px);margin:14px 0 14px}h1 span{color:var(--c)}h2{font-size:32px;margin:10px 0 16px}h3{font-size:22px;margin:22px 0 10px}
 .logo{font-size:24px}.logo span{color:var(--c)}
 b,strong{font-weight:800}
 input,select,textarea{width:100%;padding:14px;margin:5px 0;border:1.5px solid var(--bd);border-radius:14px;background:#0f1519;color:var(--fg);font:600 16px var(--ff)}
@@ -65,11 +65,28 @@ small,p.t{color:var(--mut)}#m{color:var(--c);font-weight:700;min-height:1.2em}.l
 .st{color:var(--o);font-size:22px;letter-spacing:2px}.stb{background:none;border:0;color:var(--o);font-size:28px;padding:0 3px;margin:0}
 details{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:8px 0}summary{cursor:pointer;font-weight:800}details p{color:var(--mut);margin:8px 0 0}
 footer{margin-top:28px;text-align:center;font-size:13px;color:var(--mut)}footer a{color:var(--mut)}
+.col{position:relative;height:400px;overflow:hidden;border-radius:30px;background:#efe6f5;margin:24px 0;color:#2a0f3d}
+.col h3{position:absolute;top:20px;left:0;right:0;text-align:center;font-size:27px;z-index:3;padding:0 20px;color:#2a0f3d;line-height:1.1}
+.tl{position:absolute;width:136px;height:176px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:64px;box-shadow:0 14px 28px rgba(40,10,60,.3)}
+.t1{left:-3%;top:150px;background:linear-gradient(135deg,#c6ff3d,#4fcf6b);transform:rotate(-9deg)}
+.t2{left:31%;top:190px;background:linear-gradient(135deg,#ff9a3d,#ff5d8f);transform:rotate(5deg);z-index:1}
+.t3{right:-3%;top:140px;background:linear-gradient(135deg,#6e8bff,#b46bff);transform:rotate(10deg)}
+.bu{position:absolute;background:#fff;color:#2a0f3d;border-radius:22px;padding:11px 15px;font-size:15px;font-weight:800;max-width:180px;line-height:1.25;box-shadow:0 10px 20px rgba(40,10,60,.2);animation:float 6s ease-in-out infinite;z-index:2}
+.u1{left:5%;top:96px}.u2{right:4%;top:236px;animation-delay:-2s}.u3{left:7%;top:318px;animation-delay:-4s}
+.pav{width:46px;height:46px;border-radius:50%;background:#1f2a33 center/cover;flex:none;border:2px solid var(--c);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--c)}
+.mn{position:absolute;left:6px;bottom:6px;background:var(--c);color:#0b0f12;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:900}
+.ic{display:flex;gap:8px;overflow-x:auto;margin:10px 0;padding-bottom:4px}
+.ic button{flex:0 0 auto;max-width:250px;white-space:normal;text-align:left;background:#1c2630;color:var(--fg);border:1.5px solid var(--bd);border-radius:18px;font-size:14px;padding:10px 14px;font-weight:700}
+.emo{display:flex;flex-wrap:wrap;gap:2px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:6px;margin:6px 0}
+.emo span{font-size:26px;padding:4px 7px;cursor:pointer}
+.b small{display:block;font-size:11px;opacity:.65;margin-top:3px;text-align:right;color:inherit}
+.b{white-space:pre-wrap}
+.crow{cursor:pointer}.crow:hover{border-color:var(--c)}
 </style></head><body><i class="blob b1"></i><i class="blob b2"></i><div id="a"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const sb=supabase.createClient('https://pausnkeraqhbshigtkiz.supabase.co','sb_publishable_et7kiG1l_QxWNGzAGUJkew_JRKL-VDa');
-let me,prof,gyms=[],mine=[],gf='all',df='',timer,ch,rv={rating:5,comment:''},reg={step:0,name:'',bd:'',gender:'',bio:'',email:''},hold=0,rec=0,busy=0,again=0,deck=[],di=0,pi=0,left=0,urls={},myN=0,tx=null,hb=[],hbInit=0;
+let me,prof,gyms=[],mine=[],gf='all',df='',timer,ch,rv={rating:5,comment:''},reg={step:0,name:'',bd:'',gender:'',bio:'',email:''},hold=0,rec=0,busy=0,again=0,deck=[],di=0,pi=0,left=0,urls={},myN=0,tx=null,hb=[],hbInit=0,lastMatch=null;
 const $=q=>document.querySelector(q),A=$('#a'),GL={man:'Hombre',woman:'Mujer',other:'Otro'},MAIL='gym.mates.help@gmail.com';
 const LV={beginner:'Principiante',intermediate:'Intermedio',advanced:'Avanzado'},SC={morning:'Mañanas',afternoon:'Tardes',night:'Noches',flexible:'Horario flexible'};
 const HOB=['Running','Crossfit','Yoga','Pilates','Calistenia','Boxeo','Natación','Ciclismo','Senderismo','Escalada','Pádel','Fútbol','Baloncesto','Cocinar','Viajar','Música','Cine','Videojuegos','Lectura','Fotografía','Playa','Montaña','Mascotas','Café'];
@@ -82,7 +99,7 @@ const foot='<footer><a href="privacidad.html">Privacidad</a> · <a href="termino
 sb.auth.onAuthStateChange(ev=>{if(ev=='PASSWORD_RECOVERY'){rec=1;return setTimeout(newpwView,0)}setTimeout(boot,0)});
 
 function welcome(){hold=0;A.innerHTML='<div class=hero><span class=fl style="right:8px;top:6px">🏋️</span><span class="fl b">🔥</span><span class="fl c">💪</span><span class=badge>GymMates</span><h1>Tu próximo compañero de entreno está en <span>tu gimnasio</span>.</h1><p>Desliza perfiles de gente que entrena donde tú. Si os gustáis los dos, hacéis match y quedáis para entrenar.</p></div><button class="big cta" data-a=goreg>Crear mi cuenta</button><button class="big s" data-a=gologin>Ya tengo cuenta</button>'
-+'<h3>Cómo funciona</h3><div class=step><i>1</i><div><b>Elige tu gimnasio</b><span>Fitness Park, Synergym, VivaGym… Solo verás a gente que entrena en el tuyo.</span></div></div><div class=step style="animation-delay:.1s"><i>2</i><div><b>Crea tu perfil</b><span>Fotos hechas en el gimnasio, tus hobbies, tus estudios y tu nivel.</span></div></div><div class=step style="animation-delay:.2s"><i>3</i><div><b>Desliza y haz match</b><span>Dale ❤ a quien te guste. Si es mutuo, podéis escribiros.</span></div></div>'
++'<div class=col><h3>Una buena charla empieza con un buen entreno</h3><div class="tl t1">🧑🏽‍🦱</div><div class="tl t2">👩🏼‍🦰</div><div class="tl t3">🧔🏻</div><span class="bu u1">¿Hoy toca pierna? 🦵</span><span class="bu u2">¡Yo voy a las 19h! 💪</span><span class="bu u3">¿Me haces de spot en press banca? 🏋️</span></div><h3>Cómo funciona</h3><div class=step><i>1</i><div><b>Elige tu gimnasio</b><span>Fitness Park, Synergym, VivaGym… Solo verás a gente que entrena en el tuyo.</span></div></div><div class=step style="animation-delay:.1s"><i>2</i><div><b>Crea tu perfil</b><span>Fotos hechas en el gimnasio, tus hobbies, tus estudios y tu nivel.</span></div></div><div class=step style="animation-delay:.2s"><i>3</i><div><b>Desliza y haz match</b><span>Dale ❤ a quien te guste. Si es mutuo, podéis escribiros.</span></div></div>'
 +'<h3>Pensada para sentirte seguro</h3><ul class=ft><li>📍 Solo gente de tu propio gimnasio</li><li>💬 Solo hablas con quien hace match contigo</li><li>🛡️ Bloquear y denunciar en un toque</li><li>🔞 Solo mayores de 18 años</li></ul>'
 +'<div class=box><b style="font-size:20px">Gratis para empezar</b><br><span class=t>12 likes al día sin pagar. Sin trucos.</span></div><button class="big" data-a=goreg>Empezar ahora</button>'+foot}
 function loginView(){hold=0;A.innerHTML='<div class=top><button class=l data-a=home0>←</button><span class=logo>Gym<span>Mates</span></span></div><h2 style="margin-top:22px">Qué bueno verte de nuevo</h2><div class=box><input id=em type=email placeholder="Email" value="'+e(reg.email)+'"><input id=pw type=password placeholder="Contraseña"><button class=big data-a=login>Entrar</button><p id=m></p><button class=l data-a=forgot>¿Olvidaste tu contraseña?</button> <button class=l data-a=resend>Reenviar email de confirmación</button></div>'+foot}
@@ -148,8 +165,7 @@ async function doSwipe(like){
  const j=r.data||{};
  if(j.error=='limit'){left=0;renderCard();return $('#cd').insertAdjacentHTML('afterbegin','<div class=box><b style="font-size:19px">Has gastado tus 12 likes de hoy ❤️</b><br><small>Se renuevan mañana. Muy pronto: plan Premium con likes ilimitados.</small></div>')}
  left=j.left;di++;pi=0;renderCard();
- if(j.matched){const cf=Array.from({length:16},(_,i)=>'<span class=cf style="left:'+(i*6+2)+'%;animation-delay:'+(i%6*.35)+'s">'+['🎉','💚','🔥','💪'][i%4]+'</span>').join('');
-  document.body.insertAdjacentHTML('beforeend','<div class=ov id=ov>'+cf+'<div class=box><h1>¡Es un <span>match</span>!</h1><p>Tú y <b>'+e(d.display_name)+'</b> os habéis gustado.</p><button class=big data-a=tomatch>Escribir mensaje</button><button class="big s" data-a=closeov>Seguir mirando</button></div></div>')}
+ if(j.matched)matchFx(d);
 }
 function hobBox(){return '<div class=hb>'+[...new Set([...HOB,...hb])].map(h=>'<span class="pill'+(hb.includes(h)?' on':'')+'" data-a=hob data-v="'+e(h)+'">'+e(h)+'</span>').join('')+'</div><div class=row><input id=hn maxlength=30 placeholder="Añadir otro hobby…"><button class=s data-a=addhob>Añadir</button></div><small>'+hb.length+'/8 elegidos</small>'}
 async function tProf(){
@@ -161,15 +177,18 @@ async function tProf(){
  const sel=(o,v,ph)=>'<option value="">'+ph+'</option>'+Object.keys(o).map(k=>'<option value='+k+(v==k?' selected':'')+'>'+o[k]+'</option>').join('');
  shell('prof',(mine.length?'':'<div class=box><b style="font-size:20px">👋 ¡Bienvenido, '+e(prof.display_name)+'!</b><br><small>Elige tu gimnasio y sube una foto para empezar a descubrir gente.</small></div>')
  +'<div class=box><b>🏋️ Mis gimnasios</b><br>'+(mine.length?gyms.filter(g=>mine.includes(g.id)).map(g=>'<span class=tag>'+e(g.name)+'</span>').join(''):'<small>Aún ninguno.</small>')+(opts?'<div class=row><select id=gs>'+opts+'</select><button data-a=join>Unirme</button></div>':'')+'</div>'
- +'<div class=box><b>📸 Tus fotos ('+L.length+'/6)</b><br><small>Solo fotos tuyas hechas en el gimnasio. Las que no cumplan esta norma se eliminarán.</small><div class=grid>'+L.map(x=>`<div class=g style="background-image:url('${e(urls[x.path]||'')}')"><button class=xb data-a=delph data-id=${x.id} data-path="${e(x.path)}">✖</button></div>`).join('')+(L.length<6?'<label class=g>＋<input id=pf type=file accept="image/*" multiple hidden></label>':'')+'</div></div>'
+ +'<div class=box><b>📸 Tus fotos ('+L.length+'/6)</b><br><small>Solo fotos tuyas hechas en el gimnasio. La primera es tu foto principal: toca ⭐ en otra para cambiarla.</small><div class=grid>'+L.map((x,i)=>`<div class=g style="background-image:url('${e(urls[x.path]||'')}')"><button class=xb data-a=delph data-id=${x.id} data-path="${e(x.path)}">✖</button>${i==0?'<span class=mn>Principal</span>':`<button class=xb style="right:auto;left:5px" data-a=mainph data-id=${x.id}>⭐</button>`}</div>`).join('')+(L.length<6?'<label class=g>＋<input id=pf type=file accept="image/*" multiple hidden></label>':'')+'</div></div>'
  +'<div class=box><b>✍️ Sobre ti</b><textarea id=bi maxlength=300 placeholder="Cuéntanos algo de ti">'+e(prof.bio||'')+'</textarea><input id=st maxlength=80 placeholder="🎓 ¿Dónde has estudiado?" value="'+e(prof.studies||'')+'"><input id=jb maxlength=60 placeholder="💼 ¿A qué te dedicas?" value="'+e(prof.job||'')+'"><div class=two><select id=lv>'+sel(LV,prof.level,'Tu nivel')+'</select><select id=sc>'+sel(SC,prof.schedule,'Cuándo entrenas')+'</select></div><div class=two><input id=ht type=number inputmode=numeric placeholder="📏 Altura (cm)" value="'+(prof.height_cm||'')+'"><input id=wt type=number inputmode=numeric placeholder="⚖️ Peso (kg)" value="'+(prof.weight_kg||'')+'"></div><small>Altura y peso son opcionales: solo se muestran si los rellenas.</small></div>'
  +'<div class=box><b>🎯 Tus hobbies</b><br><small>Elige hasta 8 o añade los tuyos.</small><div id=hobs style="margin-top:8px">'+hobBox()+'</div></div>'
  +'<button class=big data-a=savebio>Guardar perfil</button>');
 }
 async function tChats(){
  const r=await sb.from('connections').select('*').eq('status','accepted').or('requester_id.eq.'+me.id+',addressee_id.eq.'+me.id);
- const d=r.data||[],o=d.map(x=>x.requester_id==me.id?x.addressee_id:x.requester_id),n=await names(o);
- shell('chats',d.map((x,i)=>'<div class=card><div class=who><div class=av>'+e((n[o[i]]||'U').charAt(0).toUpperCase())+'</div><b>'+e(n[o[i]]||'Usuario')+'</b></div><button data-a=chat data-cid='+x.id+' data-id='+o[i]+' data-name="'+e(n[o[i]]||'Usuario')+'">Abrir</button></div>').join('')||'<p class=t>Aún no tienes matches. Dale ❤ a gente de tu gimnasio en «Descubrir».</p>');
+ const d=r.data||[],o=d.map(x=>x.requester_id==me.id?x.addressee_id:x.requester_id);
+ const[n,mp,ms]=await Promise.all([names(o),mainPhotos(o),d.length?sb.from('messages').select('connection_id,body,sender_id,created_at').in('connection_id',d.map(x=>x.id)).order('created_at',{ascending:false}).limit(200):Promise.resolve({data:[]})]);
+ const last={};(ms.data||[]).forEach(m=>{if(!last[m.connection_id])last[m.connection_id]=m});
+ shell('chats',d.map((x,i)=>{const l=last[x.id],nm=n[o[i]]||'Usuario';
+  return '<div class="card crow" data-a=chat data-cid='+x.id+' data-id='+o[i]+' data-name="'+e(nm)+'"><div class=who>'+avs(o[i],nm,mp)+'<div><b style="font-size:18px">'+e(nm)+'</b><br><small>'+(l?e((l.sender_id==me.id?'Tú: ':'')+l.body.slice(0,38)):'¡Nuevo match! Rompe el hielo 👋')+'</small></div></div><span style="font-size:24px;color:var(--c)">›</span></div>'}).join('')||'<p class=t>Aún no tienes matches. Dale ❤ a gente de tu gimnasio en «Descubrir».</p>');
 }
 async function tRev(){
  const r=await sb.from('app_reviews').select('*').order('created_at',{ascending:false}).limit(50),d=r.data||[];
@@ -194,14 +213,48 @@ function tFaq(){
  ['Quedar con desconocidos','Haz la primera cita en el propio gimnasio o en un lugar público, y avisa a alguien de confianza.']];
  shell('faq','<h3 style="margin-top:6px">Preguntas frecuentes</h3>'+Q.map(q=>'<details><summary>'+e(q[0])+'</summary><p>'+e(q[1])+'</p></details>').join(''));
 }
-function openChat(d){
- ch={cid:d.cid,other:d.id,name:d.name};
- A.innerHTML='<div class=top><button class=l data-a=back>← Volver</button><b>'+e(d.name)+'</b><span><button class=l data-a=blk>Bloquear</button> <button class=l data-a=rep>Denunciar</button></span></div><p id=m></p><div id=box></div><div class=row><input id=mi maxlength=1000 placeholder="Escribe un mensaje"><button data-a=send>Enviar</button></div>';
+const EMO=['😀','😂','😍','🥰','😎','🤩','😅','🙌','👍','👏','🔥','💪','🏋️','🏃','🥇','💯','❤️','💚','😉','🤝','🙏','😴','☕','🍌'];
+async function mainPhotos(ids){
+ if(!ids.length)return{};
+ const r=await sb.from('photos').select('user_id,path').in('user_id',ids).order('position').order('created_at'),o={};
+ (r.data||[]).forEach(p=>{if(!o[p.user_id])o[p.user_id]=p.path});
+ await sign(Object.values(o));return o;
+}
+const avs=(uid,name,mp)=>{const u=mp[uid]&&urls[mp[uid]];return u?'<div class=av style="background:url(\''+e(u)+'\') center/cover"></div>':'<div class=av>'+e((name||'U').charAt(0).toUpperCase())+'</div>'};
+function ideas(p,gn){
+ const s=[],mh=(prof.hobbies||[]).map(x=>x.toLowerCase()),sh=(p.hobbies||[]).filter(h=>mh.includes(h.toLowerCase()));
+ if(sh[0])s.push('¡Veo que a los dos nos gusta '+sh[0]+'! ¿Cuál es tu mejor plan? 🙌');
+ else if((p.hobbies||[])[0])s.push('Vi que te gusta '+p.hobbies[0]+' 😄 ¿Desde cuándo?');
+ if(gn)s.push('¿Qué tal te va en '+gn+'? ¿A qué hora sueles ir? ⏰');
+ const sc={morning:'Veo que entrenas por las mañanas ☀️ ¿Cómo te organizas?',afternoon:'Veo que entrenas por las tardes 🌇 ¿Qué rutina llevas?',night:'Veo que entrenas por las noches 🌙 ¿Cómo es el ambiente a esa hora?',flexible:'Veo que tienes horario flexible 😎 ¿Qué día te va bien para entrenar?'};
+ if(p.schedule&&sc[p.schedule])s.push(sc[p.schedule]);
+ s.push('¿Llevas un buen ritmo con tu rutina esta semana? 💪');
+ s.push('¿Hoy toca pierna, pecho o cardio? 🏋️');
+ s.push('¿Quedamos a entrenar juntos esta semana? 🔥');
+ return s.slice(0,5);
+}
+async function sendText(t){const r=await sb.from('messages').insert({connection_id:ch.cid,sender_id:me.id,body:t});if(!ok(r))return false;ch.n=-1;loadMsgs();return true}
+async function openChat(d){
+ clearInterval(timer);ch={cid:d.cid,other:d.id,name:d.name,sug:[],gyms:[],n:-1};
+ A.innerHTML='<p class=t style="text-align:center;margin-top:35vh">Cargando chat…</p>';
+ const[mp,pp,mm]=await Promise.all([mainPhotos([d.id]),sb.from('profiles').select('hobbies,level,schedule').eq('id',d.id).maybeSingle(),sb.from('memberships').select('gym_id').eq('user_id',d.id)]);
+ ch.gyms=gyms.filter(g=>mine.includes(g.id)&&(mm.data||[]).some(x=>x.gym_id==g.id)).map(g=>g.name);
+ const gn=ch.gyms[0]||'';ch.sug=ideas(pp.data||{},gn);
+ A.innerHTML='<div class=top><button class=l data-a=back>←</button><div class=who style="flex:1;margin-left:10px">'+avs(d.id,d.name,mp)+'<div><b style="font-size:19px">'+e(d.name)+'</b><br><small>'+(gn?'📍 '+e(gn):'')+'</small></div></div><button class=l data-a=blk title="Bloquear">🚫</button><button class=l data-a=rep title="Denunciar">⚠️</button></div><p id=m></p><div id=box></div><div id=ic class=ic>'+ch.sug.map((s,i)=>'<button data-a=idea data-v='+i+'>'+e(s)+'</button>').join('')+'</div><div id=pl></div><div id=em></div><div class=row><button class=l data-a=emot>😊</button><button class=l data-a=plan>📅</button><input id=mi maxlength=1000 placeholder="Escribe un mensaje…"><button data-a=send>➤</button></div>';
  loadMsgs();timer=setInterval(loadMsgs,4000);
 }
 async function loadMsgs(){
  const r=await sb.from('messages').select('*').eq('connection_id',ch.cid).order('created_at'),b=$('#box');if(!b)return;
- b.innerHTML=(r.data||[]).map(x=>'<div class="b '+(x.sender_id==me.id?'me':'')+'">'+e(x.body)+'</div>').join('');b.scrollTop=b.scrollHeight;
+ const L=r.data||[],ic=$('#ic');if(ic)ic.style.display=L.length?'none':'flex';
+ b.innerHTML=L.length?L.map(x=>'<div class="b '+(x.sender_id==me.id?'me':'')+'">'+e(x.body)+'<small>'+new Date(x.created_at).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'</small></div>').join(''):'<p class=t style="text-align:center;margin-top:18%">👋 Rompe el hielo<br>Toca una idea o propón un plan 📅</p>';
+ if(L.length!=ch.n){b.scrollTop=b.scrollHeight;ch.n=L.length}
+}
+async function matchFx(d){
+ const q=await sb.from('connections').select('id').or('and(requester_id.eq.'+me.id+',addressee_id.eq.'+d.id+'),and(requester_id.eq.'+d.id+',addressee_id.eq.'+me.id+')').maybeSingle();
+ lastMatch={cid:q.data&&q.data.id,id:d.id,name:d.display_name};
+ const u=urls[(d.photos||[])[0]]||'';
+ const cf=Array.from({length:16},(_,i)=>'<span class=cf style="left:'+(i*6+2)+'%;animation-delay:'+(i%6*.35)+'s">'+['🎉','💚','🔥','💪'][i%4]+'</span>').join('');
+ document.body.insertAdjacentHTML('beforeend','<div class=ov id=ov>'+cf+'<div class=box><div class=pav style="margin:0 auto 12px;width:100px;height:100px;background:url(\''+e(u)+'\') center/cover"></div><h1>¡Es un <span>match</span>!</h1><p>Tú y <b>'+e(d.display_name)+'</b> os habéis gustado.</p><button class=big data-a=tomatch>Escribir mensaje</button><button class="big s" data-a=closeov>Seguir mirando</button></div></div>');
 }
 async function upload(fs){
  msg('Subiendo…');let n=myN;
@@ -243,7 +296,7 @@ const act={
  flt(d){gf=d.v;tDisc()},
  ph(d){const n=(deck[di]&&deck[di].photos||[]).length;pi=Math.max(0,Math.min(n-1,pi+ +d.v));renderCard()},
  like(){doSwipe(true)},pass(){doSwipe(false)},
- closeov(){const o=$('#ov');if(o)o.remove()},tomatch(){act.closeov();tChats()},
+ closeov(){const o=$('#ov');if(o)o.remove()},tomatch(){act.closeov();if(lastMatch&&lastMatch.cid)openChat({cid:lastMatch.cid,id:lastMatch.id,name:lastMatch.name});else tChats()},
  hob(d){const i=hb.indexOf(d.v);if(i>=0)hb.splice(i,1);else if(hb.length>=8)return msg('Máximo 8 hobbies.');else hb.push(d.v);$('#hobs').innerHTML=hobBox()},
  addhob(){addHob()},
  async join(){const id=$('#gs').value,r=await sb.from('memberships').insert({user_id:me.id,gym_id:id});if(ok(r)){mine.push(id);tProf()}},
@@ -254,7 +307,18 @@ const act={
   const o={bio:$('#bi').value.trim()||null,studies:$('#st').value.trim()||null,job:$('#jb').value.trim()||null,height_cm:h,weight_kg:w,level:$('#lv').value||null,schedule:$('#sc').value||null,hobbies:hb};
   const r=await sb.from('profiles').update(o).eq('id',me.id);if(ok(r)){Object.assign(prof,o);msg('Perfil guardado ✔');window.scrollTo({top:0,behavior:'smooth'})}},
  chat:openChat,back(){tChats()},
- async send(){const i=$('#mi'),t=i.value.trim();if(!t)return;const r=await sb.from('messages').insert({connection_id:ch.cid,sender_id:me.id,body:t});if(ok(r)){i.value='';loadMsgs()}},
+ idea(d){const i=$('#mi');i.value=ch.sug[+d.v]||'';i.focus()},
+ emot(){const m=$('#em');m.innerHTML=m.innerHTML?'':'<div class=emo>'+EMO.map(x=>'<span data-a=emo data-v="'+x+'">'+x+'</span>').join('')+'</div>'},
+ emo(d){const i=$('#mi');i.value+=d.v;i.focus()},
+ plan(){const p=$('#pl');if(p.innerHTML){p.innerHTML='';return}
+  const days=Array.from({length:7},(_,i)=>{const t=new Date(Date.now()+i*864e5),l=i==0?'Hoy':i==1?'Mañana':t.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'short'});return '<option>'+e(l.charAt(0).toUpperCase()+l.slice(1))+'</option>'}).join('');
+  const hrs=Array.from({length:16},(_,i)=>{const h=String(i+6).padStart(2,'0')+':00';return '<option'+(h=='19:00'?' selected':'')+'>'+h+'</option>'}).join('');
+  const foc=['Pierna 🦵','Pecho 💪','Espalda','Hombro','Brazos','Cardio 🏃','Plan libre 🔥'].map(x=>'<option>'+x+'</option>').join('');
+  const gy=ch.gyms.map(x=>'<option>'+e(x)+'</option>').join('');
+  p.innerHTML='<div class=box><b>📅 Proponer plan de entreno</b><div class=two><select id=pd>'+days+'</select><select id=ph2>'+hrs+'</select></div><select id=pf2>'+foc+'</select>'+(gy?'<select id=pg>'+gy+'</select>':'')+'<button class=big data-a=sendplan>Enviar plan</button></div>'},
+ async sendplan(){const g=$('#pg'),t='📅 Plan de entreno\n🗓️ '+$('#pd').value+' a las '+$('#ph2').value+'\n🎯 '+$('#pf2').value+(g?'\n📍 '+g.value:'')+'\n¿Te apuntas? 🙌';if(await sendText(t))$('#pl').innerHTML=''},
+ async mainph(d){const r=await sb.rpc('set_main_photo',{p_photo:d.id});if(ok(r))tProf()},
+ async send(){const i=$('#mi'),t=i.value.trim();if(!t)return;if(await sendText(t))i.value=''},
  async blk(){if(!confirm('¿Bloquear a '+ch.name+'? No podréis veros ni escribiros.'))return;const r=await sb.from('blocks').insert({blocker_id:me.id,blocked_id:ch.other});if(ok(r))tChats()},
  async rep(){const t=prompt('¿Por qué denuncias a '+ch.name+'?');if(!t||t.trim().length<3)return;const r=await sb.from('reports').insert({reporter_id:me.id,reported_id:ch.other,reason:t.trim()});if(ok(r))msg('Denuncia enviada. Gracias.')},
  star(d){rv.rating=+d.v;rv.comment=$('#rc').value;rv.touched=1;tRev()},
