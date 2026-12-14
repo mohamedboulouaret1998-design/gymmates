@@ -1,59 +1,78 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0f12"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GymMates"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>GymMates · Entrena acompañado</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0f12"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GymMates"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>GymMates · Tu compañero de entreno</title>
 <style>
-:root{--bg:#0b0f12;--fg:#f2f5f7;--mut:#8fa0ad;--c:#c6ff3d;--o:#ff7a1a;--card:#151b21;--bd:#26313a;color-scheme:dark}
+:root{--bg:#0b0f12;--fg:#f4f7f9;--mut:#9aabb7;--c:#c6ff3d;--o:#ff7a1a;--card:#151c22;--bd:#2a3640;color-scheme:dark;--ff:'Inter','Segoe UI Variable','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--fg);font:16px system-ui,sans-serif;background:
-radial-gradient(circle at 15% -10%,rgba(198,255,61,.16),transparent 45%),
-radial-gradient(circle at 95% 8%,rgba(255,122,26,.14),transparent 40%),
-repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 14px,transparent 14px 28px),var(--bg);background-attachment:fixed}
+body{margin:0;min-height:100vh;color:var(--fg);font:500 17px/1.5 var(--ff);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.blob{position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(80px);opacity:.3;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
+.b1{background:var(--c);top:-120px;left:-100px}.b2{background:var(--o);bottom:-140px;right:-120px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:none;opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(198,255,61,.5)}50%{box-shadow:0 0 0 14px rgba(198,255,61,0)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #a{max-width:560px;margin:0 auto;padding:16px 16px 40px}
-h1,h2,h3,.logo{font-family:Impact,'Arial Narrow Bold','Arial Narrow',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.5px;font-weight:800}
-h1{font-size:46px;line-height:.95;margin:6px 0 10px}h1 span{color:var(--c)}h2{font-size:30px;margin:8px 0 14px}
-.logo{font-size:22px}.logo span{color:var(--c)}
-input,select,textarea{width:100%;padding:13px;margin:5px 0;border:1px solid var(--bd);border-radius:12px;background:#0f1519;color:var(--fg);font:inherit}
-textarea{min-height:90px}input:focus,select:focus,textarea:focus{outline:2px solid var(--c);border-color:transparent}
-button{padding:11px 16px;margin:4px 0;border:0;border-radius:12px;background:var(--c);color:#0b0f12;font:inherit;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.6px;cursor:pointer}
-button.s,button.l{background:transparent;color:var(--fg);border:1px solid var(--bd)}button.l{text-transform:none;font-weight:600}
-.big{width:100%;padding:16px;font-size:15px;margin:6px 0}.big.on{background:var(--c);color:#0b0f12;border-color:var(--c)}
-.bar{height:6px;background:var(--bd);border-radius:9px;margin:10px 0 22px}.bar i{display:block;height:100%;background:var(--c);border-radius:9px}
+h1,h2,h3,.logo{font-family:var(--ff);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,11vw,60px);margin:14px 0 14px}h1 span{color:var(--c)}h2{font-size:32px;margin:10px 0 16px}h3{font-size:22px;margin:22px 0 10px}
+.logo{font-size:24px}.logo span{color:var(--c)}
+b,strong{font-weight:800}
+input,select,textarea{width:100%;padding:14px;margin:5px 0;border:1.5px solid var(--bd);border-radius:14px;background:#0f1519;color:var(--fg);font:600 16px var(--ff)}
+textarea{min-height:90px}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--c);box-shadow:0 0 0 3px rgba(198,255,61,.2)}
+button{padding:13px 22px;margin:4px 0;border:0;border-radius:99px;background:var(--c);color:#0b0f12;font:800 16px var(--ff);cursor:pointer;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:active{transform:scale(.96)}
+button.s,button.l{background:transparent;color:var(--fg);border:1.5px solid var(--bd)}button.l{font-weight:700;padding:10px 16px}
+.big{width:100%;padding:17px;font-size:18px;margin:7px 0}.big.on{background:var(--c);color:#0b0f12;border-color:var(--c)}.cta{animation:pulse 2.2s infinite}
+.bar{height:7px;background:var(--bd);border-radius:9px;margin:10px 0 22px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--o));border-radius:9px;transition:width .4s}
 .ck{display:block;margin:12px 0;color:var(--mut);font-size:14px}.ck input{width:auto;margin-right:8px}.ck a{color:var(--c)}
-.hero{padding:18px 0 6px}.badge{display:inline-block;border:1px solid var(--c);color:var(--c);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:1px}
-.ft{list-style:none;padding:0;margin:14px 0}.ft li{padding:7px 0;color:var(--mut)}
-.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:12px 0}
+.hero{position:relative;padding:22px 0 8px}.hero p{font-size:19px;color:var(--mut)}
+.badge{display:inline-block;background:rgba(198,255,61,.12);border:1.5px solid var(--c);color:var(--c);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:800}
+.fl{position:absolute;font-size:40px;animation:float 5s ease-in-out infinite;opacity:.9}.fl.a{right:4px;top:6px}.fl.b{right:56px;top:110px;animation-delay:-2s;font-size:30px}.fl.c{right:0;top:200px;animation-delay:-3.5s;font-size:34px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin:10px 0;animation:fadeUp .5s both}
+.step i{font-style:normal;font-weight:900;font-size:20px;background:var(--c);color:#0b0f12;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex:none}
+.step b{font-size:18px;display:block}.step span{color:var(--mut);font-size:15px}
+.ft{list-style:none;padding:0;margin:8px 0}.ft li{padding:8px 0;color:var(--fg);font-weight:600}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin:12px 0;animation:fadeUp .35s both}
 .top{display:flex;justify-content:space-between;align-items:center}
-.nav{display:flex;gap:6px;margin:12px 0;overflow-x:auto;padding-bottom:4px}.nav button{flex:0 0 auto;background:var(--card);color:var(--mut);border:1px solid var(--bd);font-size:12px}
-.nav button.on,.f.on{background:var(--c);color:#0b0f12;border-color:var(--c)}
-.f{background:var(--card);color:var(--fg);border:1px solid var(--bd);margin-right:6px;text-transform:none;font-size:13px}
-.card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0}
-.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--o));color:#0b0f12;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.nav{display:flex;gap:6px;margin:14px 0;overflow-x:auto;padding-bottom:4px}.nav button{flex:0 0 auto;background:var(--card);color:var(--mut);border:1.5px solid var(--bd);font-size:14px;padding:10px 16px}
+.nav button.on,.f.on,.pill.on{background:var(--c);color:#0b0f12;border-color:var(--c)}
+.f{background:var(--card);color:var(--fg);border:1.5px solid var(--bd);margin-right:6px;font-size:14px;padding:9px 15px}
+.card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px;margin:8px 0;animation:fadeUp .35s both}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--o));color:#0b0f12;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}
 .who{display:flex;gap:10px;align-items:center}
-.row{display:flex;gap:8px;align-items:center}.row select{flex:1}
-small,p.t{color:var(--mut)}#m{color:var(--c);min-height:1.2em}.lk{color:var(--o);font-weight:800;float:right;margin-top:8px}
-.sw{position:relative;height:62vh;max-height:540px;border-radius:22px;overflow:hidden;background:#111;border:1px solid var(--bd);touch-action:pan-y}
+.row{display:flex;gap:8px;align-items:center}.row select{flex:1}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+small,p.t{color:var(--mut)}#m{color:var(--c);font-weight:700;min-height:1.2em}.lk{color:var(--o);font-weight:900;float:right;margin-top:8px}
+.sw{position:relative;height:66vh;max-height:580px;border-radius:26px;overflow:hidden;background:#111;border:1px solid var(--bd);touch-action:pan-y;animation:pop .35s both}
 .ph{position:absolute;inset:0;background-size:cover;background-position:center}
-.dots{position:absolute;top:8px;left:10px;right:10px;display:flex;gap:4px}.dots i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.35)}.dots i.on{background:#fff}
-.tp{position:absolute;top:0;width:40%;height:75%}
-.info{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
-.acts{display:flex;justify-content:center;gap:28px;margin:14px 0}
-.rd{width:68px;height:68px;border-radius:50%;font-size:28px;padding:0;margin:0;display:flex;align-items:center;justify-content:center}
-.rd.x{background:#1f2a33;color:#ff5a5a;border:1px solid var(--bd)}.rd.h{background:var(--c);color:#0b0f12}
+.dots{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px}.dots i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.35)}.dots i.on{background:#fff}
+.tp{position:absolute;top:0;width:40%;height:60%}
+.info{position:absolute;left:0;right:0;bottom:0;padding:90px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.92));color:#fff}
+.nm{font-size:28px;font-weight:900;letter-spacing:-.02em}.sub{font-size:14px;color:#dbe4ea;margin-top:3px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pill{display:inline-block;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:4px 11px;margin:6px 5px 0 0;font-size:13px;font-weight:700}
+.hb{display:flex;flex-wrap:wrap}.hb .pill{background:#1c2630;border-color:var(--bd);color:var(--fg);cursor:pointer;margin:4px 5px 4px 0;font-size:14px;padding:7px 13px}.hb .pill.on{background:var(--c);color:#0b0f12;border-color:var(--c)}
+.acts{display:flex;justify-content:center;gap:30px;margin:16px 0}
+.rd{width:72px;height:72px;border-radius:50%;font-size:30px;padding:0;margin:0;display:flex;align-items:center;justify-content:center}
+.rd.x{background:#1f2a33;color:#ff5a5a;border:1.5px solid var(--bd)}.rd.h{background:var(--c);color:#0b0f12}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.g{position:relative;aspect-ratio:3/4;border-radius:12px;background:#0f1519 center/cover;border:1px dashed var(--bd);display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--c);cursor:pointer}
-.xb{position:absolute;top:4px;right:4px;width:26px;height:26px;padding:0;margin:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:12px}
-.tag{display:inline-block;background:#1f2a33;border-radius:99px;padding:5px 11px;margin:3px 4px 3px 0;font-size:13px}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}.ov .box{max-width:380px;width:100%}
-#box{height:52vh;overflow-y:auto;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px}
-.b{max-width:80%;padding:8px 12px;border-radius:14px;margin:5px 0;background:#1f2a33;word-wrap:break-word}.b.me{margin-left:auto;background:var(--c);color:#0b0f12}
-.st{color:var(--o);font-size:20px;letter-spacing:2px}.stb{background:none;border:0;color:var(--o);font-size:26px;padding:0 3px;margin:0}
-details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:8px 0}summary{cursor:pointer;font-weight:700}details p{color:var(--mut);margin:8px 0 0}
-footer{margin-top:24px;text-align:center;font-size:13px;color:var(--mut)}footer a{color:var(--mut)}
-</style></head><body><div id="a"></div>
+.g{position:relative;aspect-ratio:3/4;border-radius:14px;background:#0f1519 center/cover;border:1.5px dashed var(--bd);display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--c);cursor:pointer}
+.xb{position:absolute;top:5px;right:5px;width:28px;height:28px;padding:0;margin:0;border-radius:50%;background:rgba(0,0,0,.75);color:#fff;font-size:12px}
+.tag{display:inline-block;background:#1f2a33;border-radius:99px;padding:6px 12px;margin:3px 4px 3px 0;font-size:14px;font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9;overflow:hidden}.ov .box{max-width:380px;width:100%;text-align:center;animation:pop .4s both}
+.cf{position:absolute;top:-40px;font-size:26px;animation:fall 3.2s linear infinite}
+#box{height:52vh;overflow-y:auto;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:10px}
+.b{max-width:80%;padding:9px 13px;border-radius:18px;margin:5px 0;background:#1f2a33;word-wrap:break-word;font-weight:600}.b.me{margin-left:auto;background:var(--c);color:#0b0f12}
+.st{color:var(--o);font-size:22px;letter-spacing:2px}.stb{background:none;border:0;color:var(--o);font-size:28px;padding:0 3px;margin:0}
+details{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:8px 0}summary{cursor:pointer;font-weight:800}details p{color:var(--mut);margin:8px 0 0}
+footer{margin-top:28px;text-align:center;font-size:13px;color:var(--mut)}footer a{color:var(--mut)}
+</style></head><body><i class="blob b1"></i><i class="blob b2"></i><div id="a"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const sb=supabase.createClient('https://pausnkeraqhbshigtkiz.supabase.co','sb_publishable_et7kiG1l_QxWNGzAGUJkew_JRKL-VDa');
-let me,prof,gyms=[],mine=[],gf='all',df='',timer,ch,rv={rating:5,comment:''},reg={step:0,name:'',bd:'',gender:'',bio:'',email:''},hold=0,rec=0,busy=0,again=0,deck=[],di=0,pi=0,left=0,urls={},myN=0,tx=null;
+let me,prof,gyms=[],mine=[],gf='all',df='',timer,ch,rv={rating:5,comment:''},reg={step:0,name:'',bd:'',gender:'',bio:'',email:''},hold=0,rec=0,busy=0,again=0,deck=[],di=0,pi=0,left=0,urls={},myN=0,tx=null,hb=[],hbInit=0;
 const $=q=>document.querySelector(q),A=$('#a'),GL={man:'Hombre',woman:'Mujer',other:'Otro'},MAIL='gym.mates.help@gmail.com';
+const LV={beginner:'Principiante',intermediate:'Intermedio',advanced:'Avanzado'},SC={morning:'Mañanas',afternoon:'Tardes',night:'Noches',flexible:'Horario flexible'};
+const HOB=['Running','Crossfit','Yoga','Pilates','Calistenia','Boxeo','Natación','Ciclismo','Senderismo','Escalada','Pádel','Fútbol','Baloncesto','Cocinar','Viajar','Música','Cine','Videojuegos','Lectura','Fotografía','Playa','Montaña','Mascotas','Café'];
 const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const er=m=>/Invalid login/i.test(m)?'Email o contraseña incorrectos. Si aún no tienes cuenta, pulsa «Crear cuenta».':/not confirmed/i.test(m)?'Aún no has confirmado tu email. Revisa tu bandeja de entrada y el spam.':/rate limit|too many/i.test(m)?'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.':/already registered/i.test(m)?'Ese email ya tiene cuenta. Inicia sesión.':m;
 const msg=t=>{const m=$('#m');if(m)m.textContent=t};
@@ -62,32 +81,36 @@ const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 const foot='<footer><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="mailto:'+MAIL+'">Contacto</a><br>GymMates no está afiliada a ninguna cadena de gimnasios.</footer>';
 sb.auth.onAuthStateChange(ev=>{if(ev=='PASSWORD_RECOVERY'){rec=1;return setTimeout(newpwView,0)}setTimeout(boot,0)});
 
-function welcome(){hold=0;A.innerHTML='<div class=hero><span class=badge>🏋️ GYM · MATES</span><h1>Entrena<br><span>acompañado</span></h1><p class=t>Conoce a gente de tu propio gimnasio y quedad para entrenar. Solo mayores de 18 años.</p><ul class=ft><li>📍 Solo ves a quien comparte tu gimnasio</li><li>❤️ Si os gustáis los dos, hacéis match y podéis hablar</li><li>🛡️ Bloquea y denuncia en un toque</li></ul></div><div class=box><button class=big data-a=goreg>Crear cuenta</button><button class="big s" data-a=gologin>Ya tengo cuenta</button></div>'+foot}
-function loginView(){hold=0;A.innerHTML='<div class=top><button class=l data-a=home0>←</button><span class=logo>Gym<span>Mates</span></span></div><h2>Bienvenido de nuevo</h2><div class=box><input id=em type=email placeholder="Email" value="'+e(reg.email)+'"><input id=pw type=password placeholder="Contraseña"><button class=big data-a=login>Entrar</button><p id=m></p><button class=l data-a=forgot>¿Olvidaste tu contraseña?</button> <button class=l data-a=resend>Reenviar email de confirmación</button></div>'+foot}
+function welcome(){hold=0;A.innerHTML='<div class=hero><span class=fl style="right:8px;top:6px">🏋️</span><span class="fl b">🔥</span><span class="fl c">💪</span><span class=badge>GymMates</span><h1>Tu próximo compañero de entreno está en <span>tu gimnasio</span>.</h1><p>Desliza perfiles de gente que entrena donde tú. Si os gustáis los dos, hacéis match y quedáis para entrenar.</p></div><button class="big cta" data-a=goreg>Crear mi cuenta</button><button class="big s" data-a=gologin>Ya tengo cuenta</button>'
++'<h3>Cómo funciona</h3><div class=step><i>1</i><div><b>Elige tu gimnasio</b><span>Fitness Park, Synergym, VivaGym… Solo verás a gente que entrena en el tuyo.</span></div></div><div class=step style="animation-delay:.1s"><i>2</i><div><b>Crea tu perfil</b><span>Fotos hechas en el gimnasio, tus hobbies, tus estudios y tu nivel.</span></div></div><div class=step style="animation-delay:.2s"><i>3</i><div><b>Desliza y haz match</b><span>Dale ❤ a quien te guste. Si es mutuo, podéis escribiros.</span></div></div>'
++'<h3>Pensada para sentirte seguro</h3><ul class=ft><li>📍 Solo gente de tu propio gimnasio</li><li>💬 Solo hablas con quien hace match contigo</li><li>🛡️ Bloquear y denunciar en un toque</li><li>🔞 Solo mayores de 18 años</li></ul>'
++'<div class=box><b style="font-size:20px">Gratis para empezar</b><br><span class=t>12 likes al día sin pagar. Sin trucos.</span></div><button class="big" data-a=goreg>Empezar ahora</button>'+foot}
+function loginView(){hold=0;A.innerHTML='<div class=top><button class=l data-a=home0>←</button><span class=logo>Gym<span>Mates</span></span></div><h2 style="margin-top:22px">Qué bueno verte de nuevo</h2><div class=box><input id=em type=email placeholder="Email" value="'+e(reg.email)+'"><input id=pw type=password placeholder="Contraseña"><button class=big data-a=login>Entrar</button><p id=m></p><button class=l data-a=forgot>¿Olvidaste tu contraseña?</button> <button class=l data-a=resend>Reenviar email de confirmación</button></div>'+foot}
 function regView(){
  const s=reg.step,P=['¿Cómo te llamas?','¿Cuándo naciste?','¿Cuál es tu género?','Cuéntanos algo de ti','Crea tu acceso'];let b='';
  if(s==0)b='<input id=f maxlength=40 value="'+e(reg.name)+'" placeholder="Tu nombre"><small>Es lo que verán las personas de tu gimnasio.</small>';
- if(s==1)b='<input id=f type=date value="'+reg.bd+'"><small>Solo mayores de 18 años. Tu fecha de nacimiento no se muestra; solo se muestra tu edad.</small>';
+ if(s==1)b='<input id=f type=date value="'+reg.bd+'"><small>Solo mayores de 18 años. Tu fecha de nacimiento no se muestra; solo tu edad.</small>';
  if(s==2)b=[['man','Hombre'],['woman','Mujer'],['other','Otro']].map(g=>'<button class="big s'+(reg.gender==g[0]?' on':'')+'" data-a=setg data-v='+g[0]+'>'+g[1]+'</button>').join('');
  if(s==3)b='<textarea id=f maxlength=300 placeholder="Objetivos, horarios, deporte favorito… (opcional)">'+e(reg.bio)+'</textarea>';
  if(s==4)b='<input id=f type=email value="'+e(reg.email)+'" placeholder="Email"><input id=g type=password placeholder="Contraseña (mín. 6)"><label class=ck><input type=checkbox id=tc>Tengo 18 años o más y acepto los <a href="terminos.html" target=_blank>Términos</a> y la <a href="privacidad.html" target=_blank>Política de privacidad</a>.</label>';
  A.innerHTML='<div class=top><button class=l data-a=prev>←</button><small>Paso '+(s+1)+' de 5</small></div><div class=bar><i style="width:'+((s+1)*20)+'%"></i></div><h2>'+P[s]+'</h2>'+b+'<p id=m></p>'+(s==2?'':'<button class=big data-a=next>'+(s==4?'Crear cuenta':'Continuar')+'</button>')+(s==3?'<button class="big s" data-a=skip>Saltar</button>':'');
 }
-function checkMail(){hold=1;A.innerHTML='<div class=hero><span class=badge>📩 ÚLTIMO PASO</span><h1>Revisa tu <span>email</span></h1><p class=t>Te hemos enviado un enlace a <b>'+e(reg.email)+'</b>. Púlsalo para activar tu cuenta y entrarás directamente. Mira también en la carpeta de spam.</p></div><div class=box><button class=big data-a=resend>Reenviar email</button><button class="big s" data-a=gologin>Ya lo confirmé → Entrar</button><p id=m></p></div>'+foot}
+function checkMail(){hold=1;A.innerHTML='<div class=hero><span class=fl style="right:8px;top:6px">📩</span><span class=badge>Último paso</span><h1>Revisa tu <span>email</span></h1><p>Te hemos enviado un enlace a <b>'+e(reg.email)+'</b>. Púlsalo para activar tu cuenta y entrarás directamente. Mira también en spam.</p></div><div class=box><button class=big data-a=resend>Reenviar email</button><button class="big s" data-a=gologin>Ya lo confirmé → Entrar</button><p id=m></p></div>'+foot}
 function newpwView(){A.innerHTML='<h2>Nueva contraseña</h2><div class=box><input id=np type=password placeholder="Nueva contraseña (mín. 6)"><button class=big data-a=setpw>Guardar</button><p id=m></p></div>'}
 function setup(){A.innerHTML='<h2>Completa tu perfil</h2><div class=box><input id=nm maxlength=40 placeholder="Nombre"><select id=gd><option value=man>Hombre</option><option value=woman>Mujer</option><option value=other>Otro</option></select><label><small>Fecha de nacimiento (no se muestra a nadie)</small></label><input id=bd type=date><textarea id=bi maxlength=300 placeholder="Sobre ti (opcional)"></textarea><button class=big data-a=saveprof>Guardar</button><p id=m></p></div>'+foot}
 function shell(t,h){clearInterval(timer);A.innerHTML='<div class=top><span class=logo>Gym<span>Mates</span></span><button class=l data-a=out>Salir</button></div><div class=nav>'+[['disc','Descubrir'],['chats','Matches'],['prof','Perfil'],['rev','Opiniones'],['faq','FAQ']].map(k=>'<button class="'+(k[0]==t?'on':'')+'" data-a=tab data-v='+k[0]+'>'+k[1]+'</button>').join('')+'</div><p id=m></p>'+h+foot}
 
 async function boot(){if(busy){again=1;return}busy=1;try{await boot2()}finally{busy=0;if(again){again=0;boot()}}}
+const PC='id,display_name,gender,bio,hobbies,studies,job,height_cm,weight_kg,level,schedule';
 async function boot2(){
  if(rec)return;
  const{data:{session}}=await sb.auth.getSession();
  if(!session){me=null;if(hold)return;return welcome()}
  hold=0;me=session.user;
- const p=await sb.from('profiles').select('id,display_name,gender,bio').eq('id',me.id).maybeSingle();
+ const p=await sb.from('profiles').select(PC).eq('id',me.id).maybeSingle();
  prof=p.data;
  if(!prof){const md=me.user_metadata||{};
-  if(md.display_name&&md.gender&&md.birth_date){const r=await sb.from('profiles').insert({id:me.id,display_name:md.display_name,gender:md.gender,birth_date:md.birth_date,bio:md.bio||null});if(!r.error)prof={id:me.id,display_name:md.display_name,gender:md.gender,bio:md.bio||null}}
+  if(md.display_name&&md.gender&&md.birth_date){const r=await sb.from('profiles').insert({id:me.id,display_name:md.display_name,gender:md.gender,birth_date:md.birth_date,bio:md.bio||null});if(!r.error){const q=await sb.from('profiles').select(PC).eq('id',me.id).maybeSingle();prof=q.data}}
   if(!prof)return setup();}
  const g=await sb.from('gyms').select('*').order('city').order('name');gyms=g.data||[];
  const m=await sb.from('memberships').select('gym_id').eq('user_id',me.id);mine=(m.data||[]).map(x=>x.gym_id);
@@ -100,7 +123,7 @@ function resize(f){return new Promise((res,rej)=>{const i=new Image();i.onload=(
 async function tDisc(){
  if(!mine.length)return tProf();
  const c=await sb.from('photos').select('id',{count:'exact',head:true}).eq('user_id',me.id);myN=c.count||0;
- if(!myN)return shell('disc','<div class=box><b>📸 Sube al menos una foto</b><br><small>Para aparecer y ver a otras personas necesitas una foto tuya hecha en el gimnasio.</small><br><button data-a=tab data-v=prof>Subir foto</button></div>');
+ if(!myN)return shell('disc','<div class=box><b style="font-size:20px">📸 Sube al menos una foto</b><br><small>Para aparecer y ver a otras personas necesitas una foto tuya hecha en el gimnasio.</small><br><button data-a=tab data-v=prof>Subir foto</button></div>');
  const[d,l]=await Promise.all([sb.rpc('get_deck',{p_gym:df||null,p_gender:gf=='all'?null:gf}),sb.rpc('likes_left')]);
  deck=d.data||[];di=0;pi=0;left=l.data;
  await sign(deck.flatMap(x=>x.photos||[]));
@@ -111,28 +134,37 @@ async function tDisc(){
 function renderCard(){
  const lk=$('#lk');if(lk)lk.textContent=left===null?'♾️ Ilimitados':'❤️ '+left+' hoy';
  const c=$('#cd');if(!c)return;const d=deck[di];
- if(!d){c.innerHTML='<div class=box><b>No hay más perfiles por ahora</b><br><small>Vuelve más tarde o prueba con otro gimnasio.</small><br><button data-a=tab data-v=disc>Actualizar</button></div>';return}
+ if(!d){c.innerHTML='<div class=box><b style="font-size:20px">No hay más perfiles por ahora</b><br><small>Vuelve más tarde o prueba con otro gimnasio.</small><br><button data-a=tab data-v=disc>Actualizar</button></div>';return}
  const ph=d.photos||[],u=urls[ph[pi]]||'';
- c.innerHTML=`<div class=sw id=sw><div class=ph style="background-image:url('${e(u)}')"></div><div class=dots>${ph.map((_,i)=>'<i class="'+(i==pi?'on':'')+'"></i>').join('')}</div><div class=tp data-a=ph data-v=-1 style="left:0"></div><div class=tp data-a=ph data-v=1 style="right:0"></div><div class=info><b style="font-size:22px">${e(d.display_name)}, ${d.age}</b><br><small>${GL[d.gender]}${d.bio?' · '+e(d.bio):''}</small></div></div><div class=acts><button class="rd x" data-a=pass>✖</button><button class="rd h" data-a=like>❤</button></div><p id=m></p>`;
+ const l2=[GL[d.gender],d.level?LV[d.level]:'',d.schedule?SC[d.schedule]:''].filter(Boolean).join(' · ');
+ const l3=[d.studies,d.job].filter(Boolean).map(e).join(' · ');
+ const l4=[d.height_cm?d.height_cm+' cm':'',d.weight_kg?d.weight_kg+' kg':''].filter(Boolean).join(' · ');
+ c.innerHTML=`<div class=sw id=sw><div class=ph style="background-image:url('${e(u)}')"></div><div class=dots>${ph.map((_,i)=>'<i class="'+(i==pi?'on':'')+'"></i>').join('')}</div><div class=tp data-a=ph data-v=-1 style="left:0"></div><div class=tp data-a=ph data-v=1 style="right:0"></div><div class=info><div class=nm>${e(d.display_name)}, ${d.age}</div><div class=sub>${e(l2)}</div>${(d.hobbies||[]).slice(0,5).map(h=>'<span class=pill>'+e(h)+'</span>').join('')}${l3?'<div class=sub>🎓 '+l3+'</div>':''}${l4?'<div class=sub>📏 '+e(l4)+'</div>':''}${d.bio?'<div class=sub>'+e(d.bio)+'</div>':''}</div></div><div class=acts><button class="rd x" data-a=pass>✖</button><button class="rd h" data-a=like>❤</button></div><p id=m></p>`;
 }
 async function doSwipe(like){
  const d=deck[di];if(!d)return;
  const r=await sb.rpc('swipe',{p_target:d.id,p_like:like});
  if(r.error)return msg(er(r.error.message));
  const j=r.data||{};
- if(j.error=='limit'){left=0;renderCard();return $('#cd').insertAdjacentHTML('afterbegin','<div class=box><b>Has gastado tus 12 likes de hoy ❤️</b><br><small>Se renuevan mañana. Muy pronto: plan Premium con likes ilimitados.</small></div>')}
+ if(j.error=='limit'){left=0;renderCard();return $('#cd').insertAdjacentHTML('afterbegin','<div class=box><b style="font-size:19px">Has gastado tus 12 likes de hoy ❤️</b><br><small>Se renuevan mañana. Muy pronto: plan Premium con likes ilimitados.</small></div>')}
  left=j.left;di++;pi=0;renderCard();
- if(j.matched)document.body.insertAdjacentHTML('beforeend','<div class=ov id=ov><div class=box style="text-align:center"><h1>¡Es un <span>match</span>! 🎉</h1><p>Tú y <b>'+e(d.display_name)+'</b> os habéis gustado.</p><button class=big data-a=tomatch>Escribir mensaje</button><button class="big s" data-a=closeov>Seguir mirando</button></div></div>');
+ if(j.matched){const cf=Array.from({length:16},(_,i)=>'<span class=cf style="left:'+(i*6+2)+'%;animation-delay:'+(i%6*.35)+'s">'+['🎉','💚','🔥','💪'][i%4]+'</span>').join('');
+  document.body.insertAdjacentHTML('beforeend','<div class=ov id=ov>'+cf+'<div class=box><h1>¡Es un <span>match</span>!</h1><p>Tú y <b>'+e(d.display_name)+'</b> os habéis gustado.</p><button class=big data-a=tomatch>Escribir mensaje</button><button class="big s" data-a=closeov>Seguir mirando</button></div></div>')}
 }
+function hobBox(){return '<div class=hb>'+[...new Set([...HOB,...hb])].map(h=>'<span class="pill'+(hb.includes(h)?' on':'')+'" data-a=hob data-v="'+e(h)+'">'+e(h)+'</span>').join('')+'</div><div class=row><input id=hn maxlength=30 placeholder="Añadir otro hobby…"><button class=s data-a=addhob>Añadir</button></div><small>'+hb.length+'/8 elegidos</small>'}
 async function tProf(){
+ if(!hbInit){hb=[...(prof.hobbies||[])];hbInit=1}
  const r=await sb.from('photos').select('id,path').eq('user_id',me.id).order('position').order('created_at'),L=r.data||[];myN=L.length;
  await sign(L.map(x=>x.path));
  const free=gyms.filter(g=>!mine.includes(g.id)),cities=[...new Set(free.map(g=>g.city))];
  const opts=cities.map(c=>'<optgroup label="'+e(c)+'">'+free.filter(g=>g.city==c).map(g=>'<option value='+g.id+'>'+e(g.name)+'</option>').join('')+'</optgroup>').join('');
- shell('prof',(mine.length?'':'<div class=box><b>👋 ¡Bienvenido, '+e(prof.display_name)+'!</b><br><small>Elige tu gimnasio y sube una foto para empezar a descubrir gente.</small></div>')
+ const sel=(o,v,ph)=>'<option value="">'+ph+'</option>'+Object.keys(o).map(k=>'<option value='+k+(v==k?' selected':'')+'>'+o[k]+'</option>').join('');
+ shell('prof',(mine.length?'':'<div class=box><b style="font-size:20px">👋 ¡Bienvenido, '+e(prof.display_name)+'!</b><br><small>Elige tu gimnasio y sube una foto para empezar a descubrir gente.</small></div>')
  +'<div class=box><b>🏋️ Mis gimnasios</b><br>'+(mine.length?gyms.filter(g=>mine.includes(g.id)).map(g=>'<span class=tag>'+e(g.name)+'</span>').join(''):'<small>Aún ninguno.</small>')+(opts?'<div class=row><select id=gs>'+opts+'</select><button data-a=join>Unirme</button></div>':'')+'</div>'
  +'<div class=box><b>📸 Tus fotos ('+L.length+'/6)</b><br><small>Solo fotos tuyas hechas en el gimnasio. Las que no cumplan esta norma se eliminarán.</small><div class=grid>'+L.map(x=>`<div class=g style="background-image:url('${e(urls[x.path]||'')}')"><button class=xb data-a=delph data-id=${x.id} data-path="${e(x.path)}">✖</button></div>`).join('')+(L.length<6?'<label class=g>＋<input id=pf type=file accept="image/*" multiple hidden></label>':'')+'</div></div>'
- +'<div class=box><b>Sobre ti</b><textarea id=bi maxlength=300>'+e(prof.bio||'')+'</textarea><button data-a=savebio>Guardar</button></div>');
+ +'<div class=box><b>✍️ Sobre ti</b><textarea id=bi maxlength=300 placeholder="Cuéntanos algo de ti">'+e(prof.bio||'')+'</textarea><input id=st maxlength=80 placeholder="🎓 ¿Dónde has estudiado?" value="'+e(prof.studies||'')+'"><input id=jb maxlength=60 placeholder="💼 ¿A qué te dedicas?" value="'+e(prof.job||'')+'"><div class=two><select id=lv>'+sel(LV,prof.level,'Tu nivel')+'</select><select id=sc>'+sel(SC,prof.schedule,'Cuándo entrenas')+'</select></div><div class=two><input id=ht type=number inputmode=numeric placeholder="📏 Altura (cm)" value="'+(prof.height_cm||'')+'"><input id=wt type=number inputmode=numeric placeholder="⚖️ Peso (kg)" value="'+(prof.weight_kg||'')+'"></div><small>Altura y peso son opcionales: solo se muestran si los rellenas.</small></div>'
+ +'<div class=box><b>🎯 Tus hobbies</b><br><small>Elige hasta 8 o añade los tuyos.</small><div id=hobs style="margin-top:8px">'+hobBox()+'</div></div>'
+ +'<button class=big data-a=savebio>Guardar perfil</button>');
 }
 async function tChats(){
  const r=await sb.from('connections').select('*').eq('status','accepted').or('requester_id.eq.'+me.id+',addressee_id.eq.'+me.id);
@@ -151,7 +183,8 @@ function tFaq(){
  const Q=[['¿Qué es GymMates?','Una app para conocer a gente de tu propio gimnasio: deslizas perfiles, y si os gustáis los dos hacéis match y podéis hablar.'],
  ['¿Cuántos likes tengo?','12 likes gratis al día. Se renuevan cada día a medianoche. Dar «pasar» no cuenta. Muy pronto habrá un plan Premium con likes ilimitados.'],
  ['¿Qué fotos puedo subir?','Solo fotos tuyas hechas en el gimnasio (hasta 6). Las fotos que no cumplan esta norma se eliminarán.'],
- ['¿Quién puede ver mi perfil?','Solo las personas que comparten un gimnasio contigo y a las que no has bloqueado. Verán tus fotos, nombre, edad y descripción. Tu fecha de nacimiento exacta no la ve nadie.'],
+ ['¿Qué datos de mi perfil se ven?','Tus fotos, nombre, edad, hobbies, estudios, trabajo, nivel y horario. La altura y el peso solo se muestran si tú los rellenas. Tu fecha de nacimiento exacta no la ve nadie.'],
+ ['¿Quién puede ver mi perfil?','Solo las personas que comparten un gimnasio contigo y a las que no has bloqueado.'],
  ['¿Quién puede escribirme?','Solo las personas con las que hagas match, es decir, cuando os hayáis dado like los dos.'],
  ['¿Cómo bloqueo o denuncio a alguien?','Dentro del chat pulsa «Bloquear» o «Denunciar». También puedes escribirnos a '+MAIL+'.'],
  ['Mi gimnasio no aparece','Escríbenos a '+MAIL+' con el nombre y la ciudad y lo añadimos.'],
@@ -159,7 +192,7 @@ function tFaq(){
  ['¿Cómo borro mi cuenta y mis datos?','Escríbenos a '+MAIL+' desde el email de tu cuenta y la eliminaremos junto con tus datos y fotos.'],
  ['¿Está afiliada a mi cadena de gimnasios?','No. GymMates es independiente. Los nombres de los centros solo sirven para identificar dónde entrenas.'],
  ['Quedar con desconocidos','Haz la primera cita en el propio gimnasio o en un lugar público, y avisa a alguien de confianza.']];
- shell('faq','<h3>Preguntas frecuentes</h3>'+Q.map(q=>'<details><summary>'+e(q[0])+'</summary><p>'+e(q[1])+'</p></details>').join(''));
+ shell('faq','<h3 style="margin-top:6px">Preguntas frecuentes</h3>'+Q.map(q=>'<details><summary>'+e(q[0])+'</summary><p>'+e(q[1])+'</p></details>').join(''));
 }
 function openChat(d){
  ch={cid:d.cid,other:d.id,name:d.name};
@@ -179,6 +212,7 @@ async function upload(fs){
    if(r.error){await sb.storage.from('photos').remove([path]);msg(er(r.error.message));break}n++}catch(x){msg('No se pudo procesar esa imagen.');break}}
  tProf();
 }
+function addHob(){const i=$('#hn'),v=i?i.value.trim():'';if(!v)return;if(hb.length>=8)return msg('Máximo 8 hobbies.');if(!hb.some(h=>h.toLowerCase()==v.toLowerCase()))hb.push(v);$('#hobs').innerHTML=hobBox()}
 
 const act={
  home0(){welcome()},goreg(){reg={step:0,name:'',bd:'',gender:'',bio:'',email:''};regView()},gologin(){loginView()},
@@ -203,16 +237,22 @@ const act={
  async forgot(){const em=$('#em').value.trim();if(!em)return msg('Escribe tu email arriba.');const r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin});if(ok(r))msg('Si ese email tiene cuenta, te hemos enviado un enlace para cambiar la contraseña.')},
  async resend(){const em=reg.email||($('#em')&&$('#em').value.trim());if(!em)return msg('Escribe tu email arriba.');const r=await sb.auth.resend({type:'signup',email:em,options:{emailRedirectTo:location.origin}});if(ok(r))msg('Email reenviado. Revisa también el spam.')},
  async setpw(){const p=$('#np').value;if(p.length<6)return msg('Mínimo 6 caracteres.');const r=await sb.auth.updateUser({password:p});if(ok(r)){rec=0;boot()}},
- async out(){await sb.auth.signOut();df='';urls={}},
+ async out(){await sb.auth.signOut();df='';urls={};hbInit=0},
  async saveprof(){const r=await sb.from('profiles').insert({id:me.id,display_name:$('#nm').value.trim(),gender:$('#gd').value,birth_date:$('#bd').value,bio:$('#bi').value.trim()||null});if(ok(r))boot()},
  tab(d){({disc:tDisc,chats:tChats,prof:tProf,rev:tRev,faq:tFaq})[d.v]()},
  flt(d){gf=d.v;tDisc()},
  ph(d){const n=(deck[di]&&deck[di].photos||[]).length;pi=Math.max(0,Math.min(n-1,pi+ +d.v));renderCard()},
  like(){doSwipe(true)},pass(){doSwipe(false)},
  closeov(){const o=$('#ov');if(o)o.remove()},tomatch(){act.closeov();tChats()},
+ hob(d){const i=hb.indexOf(d.v);if(i>=0)hb.splice(i,1);else if(hb.length>=8)return msg('Máximo 8 hobbies.');else hb.push(d.v);$('#hobs').innerHTML=hobBox()},
+ addhob(){addHob()},
  async join(){const id=$('#gs').value,r=await sb.from('memberships').insert({user_id:me.id,gym_id:id});if(ok(r)){mine.push(id);tProf()}},
  async delph(d){const r=await sb.from('photos').delete().eq('id',d.id);if(ok(r)){await sb.storage.from('photos').remove([d.path]);tProf()}},
- async savebio(){const b=$('#bi').value.trim()||null,r=await sb.from('profiles').update({bio:b}).eq('id',me.id);if(ok(r)){prof.bio=b;msg('Guardado ✔')}},
+ async savebio(){const n=q=>{const x=parseInt($(q).value);return isNaN(x)?null:x},h=n('#ht'),w=n('#wt');
+  if(h!==null&&(h<120||h>230))return msg('La altura debe estar entre 120 y 230 cm.');
+  if(w!==null&&(w<30||w>250))return msg('El peso debe estar entre 30 y 250 kg.');
+  const o={bio:$('#bi').value.trim()||null,studies:$('#st').value.trim()||null,job:$('#jb').value.trim()||null,height_cm:h,weight_kg:w,level:$('#lv').value||null,schedule:$('#sc').value||null,hobbies:hb};
+  const r=await sb.from('profiles').update(o).eq('id',me.id);if(ok(r)){Object.assign(prof,o);msg('Perfil guardado ✔');window.scrollTo({top:0,behavior:'smooth'})}},
  chat:openChat,back(){tChats()},
  async send(){const i=$('#mi'),t=i.value.trim();if(!t)return;const r=await sb.from('messages').insert({connection_id:ch.cid,sender_id:me.id,body:t});if(ok(r)){i.value='';loadMsgs()}},
  async blk(){if(!confirm('¿Bloquear a '+ch.name+'? No podréis veros ni escribiros.'))return;const r=await sb.from('blocks').insert({blocker_id:me.id,blocked_id:ch.other});if(ok(r))tChats()},
@@ -222,7 +262,7 @@ const act={
  async delrev(){const r=await sb.from('app_reviews').delete().eq('user_id',me.id);if(ok(r)){rv={rating:5,comment:''};tRev()}}
 };
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(b&&act[b.dataset.a])act[b.dataset.a](b.dataset)});
-document.addEventListener('keydown',ev=>{if(ev.key=='Enter'&&ev.target.id=='mi')act.send()});
+document.addEventListener('keydown',ev=>{if(ev.key=='Enter'){if(ev.target.id=='mi')act.send();if(ev.target.id=='hn')addHob()}});
 document.addEventListener('change',ev=>{const t=ev.target;if(t.id=='dg'){df=t.value;tDisc()}if(t.id=='pf')upload(t.files)});
 document.addEventListener('touchstart',ev=>{tx=ev.target.closest('#sw')?ev.touches[0].clientX:null},{passive:true});
 document.addEventListener('touchend',ev=>{if(tx===null)return;const dx=ev.changedTouches[0].clientX-tx;tx=null;if(dx>90)doSwipe(true);else if(dx<-90)doSwipe(false)});
