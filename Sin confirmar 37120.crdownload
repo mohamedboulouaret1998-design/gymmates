@@ -1,0 +1,16 @@
+// Service worker mínimo: red primero, con la portada guardada por si no hay conexión.
+const C = 'gymmates-v1';
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(C).then(c => c.add('./index.html')).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+self.addEventListener('fetch', e => {
+  if (e.request.mode === 'navigate') {
+    e.respondWith(fetch(e.request).catch(() => caches.match('./index.html')));
+  }
+});
