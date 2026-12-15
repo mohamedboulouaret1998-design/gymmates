@@ -117,11 +117,11 @@ h1 em{font-style:italic;color:var(--c)}
 @media(min-width:760px){.strip{grid-template-columns:repeat(4,1fr)}}
 .strip div{display:flex;gap:10px;align-items:center;font-weight:800;font-size:15px}.strip i{font-style:normal;font-size:28px}
 .ci{padding:6px 0;font-weight:800}.ci a{color:var(--fg)}
-</style></head><body><i class="blob b1"></i><i class="blob b2"></i><div id="a"></div>
+.vtag{display:inline-block;background:var(--c);color:#0b0f12;border-radius:99px;font:900 12px var(--ff);padding:3px 10px;vertical-align:middle;margin-left:8px;letter-spacing:0}</style></head><body><i class="blob b1"></i><i class="blob b2"></i><div id="a"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const sb=supabase.createClient('https://pausnkeraqhbshigtkiz.supabase.co','sb_publishable_et7kiG1l_QxWNGzAGUJkew_JRKL-VDa');
-let me,prof,gyms=[],mine=[],gf='all',df='',timer,ch,rv={rating:5,comment:''},reg={step:0,name:'',bd:'',gender:'',bio:'',email:''},hold=0,rec=0,busy=0,again=0,deck=[],di=0,pi=0,left=0,urls={},myN=0,tx=null,hb=[],hbInit=0,lastMatch=null;
+let me,prof,gyms=[],mine=[],gf='all',df='',timer,ch,rv={rating:5,comment:''},reg={step:0,name:'',bd:'',gender:'',bio:'',email:''},hold=0,rec=0,busy=0,again=0,deck=[],di=0,pi=0,left=0,urls={},myN=0,tx=null,hb=[],hbInit=0,lastMatch=null,vf=false;
 const $=q=>document.querySelector(q),A=$('#a'),GL={man:'Hombre',woman:'Mujer',other:'Otro'},MAIL='gym.mates.help@gmail.com';
 const LV={beginner:'Principiante',intermediate:'Intermedio',advanced:'Avanzado'},SC={morning:'Mañanas',afternoon:'Tardes',night:'Noches',flexible:'Horario flexible'};
 const HOB=['Running','Crossfit','Yoga','Pilates','Calistenia','Boxeo','Natación','Ciclismo','Senderismo','Escalada','Pádel','Fútbol','Baloncesto','Cocinar','Viajar','Música','Cine','Videojuegos','Lectura','Fotografía','Playa','Montaña','Mascotas','Café'];
@@ -188,11 +188,11 @@ async function tDisc(){
  if(!mine.length)return tProf();
  const c=await sb.from('photos').select('id',{count:'exact',head:true}).eq('user_id',me.id);myN=c.count||0;
  if(!myN)return shell('disc','<div class=box><b style="font-size:20px">📸 Sube al menos una foto</b><br><small>Para aparecer y ver a otras personas necesitas una foto tuya hecha en el gimnasio.</small><br><button data-a=tab data-v=prof>Subir foto</button></div>');
- const[d,l]=await Promise.all([sb.rpc('get_deck',{p_gym:df||null,p_gender:gf=='all'?null:gf}),sb.rpc('likes_left')]);
+ const[d,l,vv]=await Promise.all([sb.rpc('get_deck',{p_gym:df||null,p_gender:gf=='all'?null:gf,p_verified:vf}),sb.rpc('likes_left'),sb.rpc('my_verification')]);
  deck=d.data||[];di=0;pi=0;left=l.data;
  await sign(deck.flatMap(x=>x.photos||[]));
  const opts='<option value="">Todos mis gimnasios</option>'+gyms.filter(g=>mine.includes(g.id)).map(g=>'<option value='+g.id+(g.id==df?' selected':'')+'>'+e(g.name)+'</option>').join('');
- shell('disc','<select id=dg>'+opts+'</select><div style="margin:8px 0">'+[['all','Todos'],['man','Hombres'],['woman','Mujeres']].map(f=>'<button class="f '+(f[0]==gf?'on':'')+'" data-a=flt data-v='+f[0]+'>'+f[1]+'</button>').join('')+'<span id=lk class=lk></span></div><div id=cd></div>');
+ shell('disc','<select id=dg>'+opts+'</select><div style="margin:8px 0">'+[['all','Todos'],['man','Hombres'],['woman','Mujeres']].map(f=>'<button class="f '+(f[0]==gf?'on':'')+'" data-a=flt data-v='+f[0]+'>'+f[1]+'</button>').join('')+'<button class="f '+(vf?'on':'')+'" data-a=vf>✔ Verificados</button><span id=lk class=lk></span></div>'+((vv.data||[]).some(x=>x.verified)?'':'<div class=box style="padding:12px"><b>✔ Verifícate</b><br><small>Haz check-in en tu gimnasio desde «Perfil» y recibe la insignia Verificado.</small></div>')+'<div id=cd></div>');
  renderCard();
 }
 function renderCard(){
@@ -203,7 +203,7 @@ function renderCard(){
  const l2=[GL[d.gender],d.level?LV[d.level]:'',d.schedule?SC[d.schedule]:''].filter(Boolean).join(' · ');
  const l3=[d.studies,d.job].filter(Boolean).map(e).join(' · ');
  const l4=[d.height_cm?d.height_cm+' cm':'',d.weight_kg?d.weight_kg+' kg':''].filter(Boolean).join(' · ');
- c.innerHTML=`<div class=sw id=sw><div class=ph style="background-image:url('${e(u)}')"></div><div class=dots>${ph.map((_,i)=>'<i class="'+(i==pi?'on':'')+'"></i>').join('')}</div><div class=tp data-a=ph data-v=-1 style="left:0"></div><div class=tp data-a=ph data-v=1 style="right:0"></div><div class=info><div class=nm>${e(d.display_name)}, ${d.age}</div><div class=sub>${e(l2)}</div>${(d.hobbies||[]).slice(0,5).map(h=>'<span class=pill>'+e(h)+'</span>').join('')}${l3?'<div class=sub>🎓 '+l3+'</div>':''}${l4?'<div class=sub>📏 '+e(l4)+'</div>':''}${d.bio?'<div class=sub>'+e(d.bio)+'</div>':''}</div></div><div class=acts><button class="rd x" data-a=pass>✖</button><button class="rd h" data-a=like>❤</button></div><p id=m></p>`;
+ c.innerHTML=`<div class=sw id=sw><div class=ph style="background-image:url('${e(u)}')"></div><div class=dots>${ph.map((_,i)=>'<i class="'+(i==pi?'on':'')+'"></i>').join('')}</div><div class=tp data-a=ph data-v=-1 style="left:0"></div><div class=tp data-a=ph data-v=1 style="right:0"></div><div class=info><div class=nm>${e(d.display_name)}, ${d.age}${d.verified?'<span class=vtag>✔ Verificado</span>':''}</div><div class=sub>${e(l2)}</div>${(d.hobbies||[]).slice(0,5).map(h=>'<span class=pill>'+e(h)+'</span>').join('')}${l3?'<div class=sub>🎓 '+l3+'</div>':''}${l4?'<div class=sub>📏 '+e(l4)+'</div>':''}${d.bio?'<div class=sub>'+e(d.bio)+'</div>':''}</div></div><div class=acts><button class="rd x" data-a=pass>✖</button><button class="rd h" data-a=like>❤</button></div><p id=m></p>`;
 }
 async function doSwipe(like){
  const d=deck[di];if(!d)return;
@@ -215,19 +215,26 @@ async function doSwipe(like){
  if(j.matched)matchFx(d);
 }
 function hobBox(){return '<div class=hb>'+[...new Set([...HOB,...hb])].map(h=>'<span class="pill'+(hb.includes(h)?' on':'')+'" data-a=hob data-v="'+e(h)+'">'+e(h)+'</span>').join('')+'</div><div class=row><input id=hn maxlength=30 placeholder="Añadir otro hobby…"><button class=s data-a=addhob>Añadir</button></div><small>'+hb.length+'/8 elegidos</small>'}
+function vbox(V){
+ if(!mine.length)return '<div id=vb></div>';
+ const rows=gyms.filter(g=>mine.includes(g.id)).map(g=>{const v=V.find(x=>x.gym_id==g.id)||{days:0,verified:false};
+  return '<div class=card><div><b>'+e(g.name)+'</b><br><small>'+(v.verified?'✔ Verificado':'Check-ins: '+(v.days||0)+' de 2')+'</small></div><button '+(v.verified?'class=s ':'')+'data-a=checkin data-id='+g.id+'>📍 Estoy aquí</button></div>'}).join('');
+ return '<div class=box id=vb><b>✔ Verificación en el gimnasio</b><br><small>Haz check-in estando en el gimnasio, en 2 días distintos, y recibirás la insignia <b>Verificado</b>. Solo usamos tu ubicación en ese momento, nunca en segundo plano.</small>'+rows+'<p id=m2 style="color:var(--c);font-weight:700"></p></div>';
+}
+async function refV(){const r=await sb.rpc('my_verification'),b=$('#vb');if(b)b.outerHTML=vbox(r.data||[])}
 function compl(L){const it=[[mine.length>0,'Elige tu gimnasio'],[L.length>0,'Sube una foto del gimnasio'],[!!prof.bio,'Escribe algo sobre ti'],[(prof.hobbies||[]).length>=3,'Elige al menos 3 hobbies'],[!!(prof.studies||prof.job),'Cuenta dónde estudias o trabajas'],[!!(prof.level&&prof.schedule),'Indica tu nivel y horario']];
  const n=it.filter(x=>x[0]).length,p=Math.round(n/it.length*100);
  return n==it.length?'':'<div class=box><b style="font-size:19px">Tu perfil está al '+p+'%</b><div class=bar style="margin:10px 0"><i style="width:'+p+'%"></i></div>'+it.map(x=>'<div style="padding:3px 0;color:'+(x[0]?'var(--c)':'var(--mut)')+'">'+(x[0]?'✅ ':'⬜ ')+x[1]+'</div>').join('')+'</div>'}
 async function tProf(){
  if(!hbInit){hb=[...(prof.hobbies||[])];hbInit=1}
  const r=await sb.from('photos').select('id,path').eq('user_id',me.id).order('position').order('created_at'),L=r.data||[];myN=L.length;
- await sign(L.map(x=>x.path));
+ await sign(L.map(x=>x.path));const vr=await sb.rpc('my_verification'),V=vr.data||[];
  const free=gyms.filter(g=>!mine.includes(g.id)),cities=[...new Set(free.map(g=>g.city))];
  const opts=cities.map(c=>'<optgroup label="'+e(c)+'">'+free.filter(g=>g.city==c).map(g=>'<option value='+g.id+'>'+e(g.name)+'</option>').join('')+'</optgroup>').join('');
  const sel=(o,v,ph)=>'<option value="">'+ph+'</option>'+Object.keys(o).map(k=>'<option value='+k+(v==k?' selected':'')+'>'+o[k]+'</option>').join('');
  shell('prof',(mine.length?'':'<div class=box><b style="font-size:20px">👋 ¡Bienvenido, '+e(prof.display_name)+'!</b><br><small>Elige tu gimnasio y sube una foto para empezar a descubrir gente.</small></div>')
  +compl(L)+'<div class=box><b>🏋️ Mis gimnasios</b><br>'+(mine.length?gyms.filter(g=>mine.includes(g.id)).map(g=>'<span class=tag>'+e(g.name)+'</span>').join(''):'<small>Aún ninguno.</small>')+(opts?'<div class=row><select id=gs>'+opts+'</select><button data-a=join>Unirme</button></div>':'')+'</div>'
- +'<div class=box><b>📸 Tus fotos ('+L.length+'/6)</b><br><small>Solo fotos tuyas hechas en el gimnasio. La primera es tu foto principal: toca ⭐ en otra para cambiarla.</small><div class=grid>'+L.map((x,i)=>`<div class=g style="background-image:url('${e(urls[x.path]||'')}')"><button class=xb data-a=delph data-id=${x.id} data-path="${e(x.path)}">✖</button>${i==0?'<span class=mn>Principal</span>':`<button class=xb style="right:auto;left:5px" data-a=mainph data-id=${x.id}>⭐</button>`}</div>`).join('')+(L.length<6?'<label class=g>＋<input id=pf type=file accept="image/*" multiple hidden></label>':'')+'</div></div>'
+ +vbox(V)+'<div class=box><b>📸 Tus fotos ('+L.length+'/6)</b><br><small>Solo fotos tuyas hechas en el gimnasio. La primera es tu foto principal: toca ⭐ en otra para cambiarla.</small><div class=grid>'+L.map((x,i)=>`<div class=g style="background-image:url('${e(urls[x.path]||'')}')"><button class=xb data-a=delph data-id=${x.id} data-path="${e(x.path)}">✖</button>${i==0?'<span class=mn>Principal</span>':`<button class=xb style="right:auto;left:5px" data-a=mainph data-id=${x.id}>⭐</button>`}</div>`).join('')+(L.length<6?'<label class=g>＋<input id=pf type=file accept="image/*" multiple hidden></label>':'')+'</div></div>'
  +'<div class=box><b>✍️ Sobre ti</b><textarea id=bi maxlength=300 placeholder="Cuéntanos algo de ti">'+e(prof.bio||'')+'</textarea><input id=st maxlength=80 placeholder="🎓 ¿Dónde has estudiado?" value="'+e(prof.studies||'')+'"><input id=jb maxlength=60 placeholder="💼 ¿A qué te dedicas?" value="'+e(prof.job||'')+'"><div class=two><select id=lv>'+sel(LV,prof.level,'Tu nivel')+'</select><select id=sc>'+sel(SC,prof.schedule,'Cuándo entrenas')+'</select></div><div class=two><input id=ht type=number inputmode=numeric placeholder="📏 Altura (cm)" value="'+(prof.height_cm||'')+'"><input id=wt type=number inputmode=numeric placeholder="⚖️ Peso (kg)" value="'+(prof.weight_kg||'')+'"></div><small>Altura y peso son opcionales: solo se muestran si los rellenas.</small></div>'
  +'<div class=box><b>🎯 Tus hobbies</b><br><small>Elige hasta 8 o añade los tuyos.</small><div id=hobs style="margin-top:8px">'+hobBox()+'</div></div>'
  +'<button class=big data-a=savebio>Guardar perfil</button>');
@@ -252,7 +259,7 @@ function tFaq(){
  const Q=[['¿Qué es GymMates?','Una app para conocer a gente de tu propio gimnasio: deslizas perfiles, y si os gustáis los dos hacéis match y podéis hablar.'],
  ['¿Cuántos likes tengo?','12 likes gratis al día. Se renuevan cada día a medianoche. Dar «pasar» no cuenta. Muy pronto habrá un plan Premium con likes ilimitados.'],
  ['¿Qué fotos puedo subir?','Solo fotos tuyas hechas en el gimnasio (hasta 6). Las fotos que no cumplan esta norma se eliminarán.'],
- ['¿Qué datos de mi perfil se ven?','Tus fotos, nombre, edad, hobbies, estudios, trabajo, nivel y horario. La altura y el peso solo se muestran si tú los rellenas. Tu fecha de nacimiento exacta no la ve nadie.'],
+ ['¿Qué es la insignia «Verificado»?','Si haces check-in desde la app estando en tu gimnasio, en 2 días distintos, recibes la insignia ✔ Verificado. Solo usamos tu ubicación en el momento de pulsar el botón, nunca en segundo plano. La insignia indica que entrenas allí, aunque no es una garantía absoluta.'],['¿Qué datos de mi perfil se ven?','Tus fotos, nombre, edad, hobbies, estudios, trabajo, nivel y horario. La altura y el peso solo se muestran si tú los rellenas. Tu fecha de nacimiento exacta no la ve nadie.'],
  ['¿Quién puede ver mi perfil?','Solo las personas que comparten un gimnasio contigo y a las que no has bloqueado.'],
  ['¿Quién puede escribirme?','Solo las personas con las que hagas match, es decir, cuando os hayáis dado like los dos.'],
  ['¿Cómo bloqueo o denuncio a alguien?','Dentro del chat pulsa «Bloquear» o «Denunciar». También puedes escribirnos a '+MAIL+'.'],
@@ -368,6 +375,16 @@ const act={
   p.innerHTML='<div class=box><b>📅 Proponer plan de entreno</b><div class=two><select id=pd>'+days+'</select><select id=ph2>'+hrs+'</select></div><select id=pf2>'+foc+'</select>'+(gy?'<select id=pg>'+gy+'</select>':'')+'<button class=big data-a=sendplan>Enviar plan</button></div>'},
  async sendplan(){const g=$('#pg'),t='📅 Plan de entreno\n🗓️ '+$('#pd').value+' a las '+$('#ph2').value+'\n🎯 '+$('#pf2').value+(g?'\n📍 '+g.value:'')+'\n¿Te apuntas? 🙌';if(await sendText(t))$('#pl').innerHTML=''},
  async mainph(d){const r=await sb.rpc('set_main_photo',{p_photo:d.id});if(ok(r))tProf()},
+ vf(){vf=!vf;tDisc()},
+ checkin(d){const out=t=>{const m=$('#m2');if(m)m.textContent=t};
+  if(!navigator.geolocation)return out('Tu navegador no permite usar la ubicación.');
+  out('Buscando tu ubicación…');
+  navigator.geolocation.getCurrentPosition(async pos=>{
+   const r=await sb.rpc('checkin',{p_gym:d.id,p_lat:pos.coords.latitude,p_lng:pos.coords.longitude,p_acc:pos.coords.accuracy});
+   if(r.error)return out(er(r.error.message));
+   const j=r.data||{};await refV();
+   out(j.verified?'🎉 ¡Verificado! Ya tienes la insignia.':j.located?'✔ Check-in hecho ('+j.days+' de 2). Vuelve otro día para verificarte.':'📍 Check-in guardado. Aún no conocemos la ubicación exacta de este gimnasio: se confirmará cuando varias personas hagan check-in allí.')
+  },err=>out(err.code==1?'Has bloqueado el permiso de ubicación. Actívalo en los ajustes del navegador.':'No se pudo obtener tu ubicación. Inténtalo de nuevo, mejor al aire libre.'),{enableHighAccuracy:true,timeout:15000,maximumAge:0})},
  async send(){const i=$('#mi'),t=i.value.trim();if(!t)return;if(await sendText(t))i.value=''},
  async blk(){if(!confirm('¿Bloquear a '+ch.name+'? No podréis veros ni escribiros.'))return;const r=await sb.from('blocks').insert({blocker_id:me.id,blocked_id:ch.other});if(ok(r))tChats()},
  async rep(){const t=prompt('¿Por qué denuncias a '+ch.name+'?');if(!t||t.trim().length<3)return;const r=await sb.from('reports').insert({reporter_id:me.id,reported_id:ch.other,reason:t.trim()});if(ok(r))msg('Denuncia enviada. Gracias.')},
