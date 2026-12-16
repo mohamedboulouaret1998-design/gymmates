@@ -1,5 +1,5 @@
 // Service worker: red primero, portada guardada para cuando no hay conexión, y avisos push.
-const C = 'gymmates-v2';
+const C = 'gymmates-v3';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.add('./index.html')).then(() => self.skipWaiting()));
 });
