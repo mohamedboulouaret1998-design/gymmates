@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0f12"><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tingym"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Tingym · Entrena fácil. Conoce mejor.</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0f12"><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gym&Love"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Gym&Love · Entrena fácil. Conoce mejor.</title>
 <style>
 :root{--bg:#0b0f12;--fg:#f4f7f9;--mut:#9aabb7;--c:#c6ff3d;--o:#ff7a1a;--card:#151c22;--bd:#2a3640;color-scheme:dark;--sf:Georgia,'Iowan Old Style','Palatino Linotype','Noto Serif','Times New Roman',serif;--ff:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
@@ -142,7 +142,7 @@ const er=m=>/Invalid login/i.test(m)?'Email o contraseña incorrectos. Si aún n
 const msg=t=>{const m=$('#m');if(m)m.textContent=t};
 const ok=r=>{if(r.error){msg(er(r.error.message));return false}return true};
 const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
-const foot='<footer><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="mailto:'+MAIL+'">Contacto</a><br>Tingym no está afiliada a ninguna cadena de gimnasios.</footer>';
+const foot='<footer><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="mailto:'+MAIL+'">Contacto</a><br>Gym&Love no está afiliada a ninguna cadena de gimnasios.</footer>';
 const IC={
 heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
 x:'<path d="M18 6 6 18M6 6l12 12"/>',
@@ -196,7 +196,7 @@ async function fillChains(){
 }
 function welcome(){hold=0;
  const cities=['Barcelona','Madrid','Valencia','Sevilla','Zaragoza','Málaga','Bilbao','Murcia','Tarragona','Reus','Las Palmas','Palma'];
- A.innerHTML=`<header class=hd><span class=brand><img src=logo.svg alt="" width=36 height=36><span class=logo>Tin<span>gym</span></span></span><nav class=hn><a href="#como">Cómo funciona</a><a href="#gyms">Gimnasios</a><a href="#seguro">Seguridad</a><a href="#contacto">Contacto</a></nav><span class=hb2><button class=l data-a=gologin>Entrar</button><button data-a=goreg>Crear cuenta</button></span></header>
+ A.innerHTML=`<header class=hd><span class=brand><img src=logo.svg alt="" width=36 height=36><span class=logo>Gym<span>&amp;Love</span></span></span><nav class=hn><a href="#como">Cómo funciona</a><a href="#gyms">Gimnasios</a><a href="#seguro">Seguridad</a><a href="#contacto">Contacto</a></nav><span class=hb2><button class=l data-a=gologin>Entrar</button><button data-a=goreg>Crear cuenta</button></span></header>
 <section class=hero2><div><span class=badge>{{dumb:16}} Para gente que entrena</span><h1>Entrena fácil.<br><em>Conoce mejor.</em></h1><p class=lead>¡Descubre a la gente que entrena en tu gimnasio y haz match para entrenar juntos!</p><div class=meta><span>{{heart:18:currentColor}} <b>12 likes</b> gratis al día</span><span>{{dumb:18}} <b>+600</b> centros en toda España</span><span>{{lock:18}} Solo <b>+18</b></span></div><button class="big cta" style="max-width:340px" data-a=goreg>Crear mi cuenta</button><br><small>Solo necesitas un email. Tardas un minuto.</small></div>
 <div class=col><h3>Una buena charla empieza con un buen entreno</h3><div class="tl t1">{{avatar:76:currentColor}}</div><div class="tl t2">{{avatar:76:currentColor}}</div><div class="tl t3">{{avatar:76:currentColor}}</div><span class="bu u1">¿Hoy toca pierna? 🦵</span><span class="bu u2">¡Yo voy a las 19h! 💪</span><span class="bu u3">¿Me haces de spot en press banca? 🏋️</span></div></section>
 <section class=sec><h2 class=c>Ya disponible en</h2><div class=chips>${cities.map(c=>'<span>{{pin:16}} '+e(c)+'</span>').join('')}</div></section>
@@ -210,7 +210,7 @@ function welcome(){hold=0;
 <section class=strip id=seguro><div><i>{{pin:28}}</i>Gente de tu gimnasio y tu zona</div><div><i>{{msg:28}}</i>Chat solo con match</div><div><i>{{shield:28}}</i>Bloquear y denunciar</div><div><i class=n18>18+</i>Solo mayores de 18</div></section>
 <section class=sec id=como><h2 class=c>Cómo funciona</h2><div class=cards3><div class=step><i>1</i><div><b>Elige tu gimnasio</b><span>Fitness Park, Synergym, VivaGym… Verás primero a gente de tu gimnasio y después a la de tu zona (tú decides los km).</span></div></div><div class=step style="animation-delay:.1s"><i>2</i><div><b>Crea tu perfil</b><span>Fotos hechas en el gimnasio, tus hobbies, tus estudios y tu nivel.</span></div></div><div class=step style="animation-delay:.2s"><i>3</i><div><b>Desliza y haz match</b><span>Dale like a quien te guste. Si es mutuo, podéis escribiros y proponer un plan de entreno.</span></div></div></div><div style="text-align:center;margin-top:12px"><button class="big cta" style="max-width:340px" data-a=goreg>Empezar ahora</button></div></section>
 <section class=sec id=contacto><div class="two2 c2"><div><h2>¿Hablamos?</h2><p class=t>Dudas, un gimnasio que falta o algo que mejorar: escríbenos.</p><div class=ci>{{mail:18}} <a href="mailto:${MAIL}">${MAIL}</a></div><div class=ci>{{pin:18}} España</div></div><div class=box><b style="font-size:20px">Tu privacidad, primero</b><p class=t>Solo ven tu perfil las personas de tu gimnasio o de gimnasios cercanos dentro de la zona que elijas. Tu fecha de nacimiento nunca se muestra y tus fotos se guardan en un almacenamiento privado.</p><a href="privacidad.html" style="color:var(--c);font-weight:800">Leer la política de privacidad →</a></div></div></section>`+foot;setTimeout(fillChains,0)}
-function loginView(){hold=0;A.innerHTML='<div class=top><button class=l data-a=home0>←</button><span class=brand><img src=logo.svg alt="" width=36 height=36><span class=logo>Tin<span>gym</span></span></span></div><h2 style="margin-top:22px">Qué bueno verte de nuevo</h2><div class=box><input id=em type=email placeholder="Email" value="'+e(reg.email)+'"><input id=pw type=password placeholder="Contraseña"><button class=big data-a=login>Entrar</button><p id=m></p><button class=l data-a=forgot>¿Olvidaste tu contraseña?</button> <button class=l data-a=resend>Reenviar email de confirmación</button></div>'+foot}
+function loginView(){hold=0;A.innerHTML='<div class=top><button class=l data-a=home0>←</button><span class=brand><img src=logo.svg alt="" width=36 height=36><span class=logo>Gym<span>&amp;Love</span></span></span></div><h2 style="margin-top:22px">Qué bueno verte de nuevo</h2><div class=box><input id=em type=email placeholder="Email" value="'+e(reg.email)+'"><input id=pw type=password placeholder="Contraseña"><button class=big data-a=login>Entrar</button><p id=m></p><button class=l data-a=forgot>¿Olvidaste tu contraseña?</button> <button class=l data-a=resend>Reenviar email de confirmación</button></div>'+foot}
 function regView(){
  const s=reg.step,P=['¿Cómo te llamas?','¿Cuándo naciste?','¿Cuál es tu género?','Cuéntanos algo de ti','Crea tu acceso'];let b='';
  if(s==0)b='<input id=f maxlength=40 value="'+e(reg.name)+'" placeholder="Tu nombre"><small>Es lo que verán las personas de tu gimnasio.</small>';
@@ -223,7 +223,7 @@ function regView(){
 function checkMail(){hold=1;A.innerHTML='<div class=hero><span class=fl style="right:8px;top:6px">{{mail:44}}</span><span class=badge>Último paso</span><h1>Revisa tu <span>email</span></h1><p>Te hemos enviado un enlace a <b>'+e(reg.email)+'</b>. Púlsalo para activar tu cuenta y entrarás directamente.</p></div><div class=box style="border:2px solid #c6ff3d"><b style="font-size:18px">{{shield:18}} ¿No lo ves?</b><br><small>A veces el email llega a <b>Spam / Correo no deseado</b> (o a «Promociones» en Gmail). Ábrelo ahí y pulsa «No es spam» para recibir los próximos avisos en tu bandeja principal.</small></div><div class=box><button class=big data-a=resend>Reenviar email</button><button class="big s" data-a=gologin>Ya lo confirmé → Entrar</button><p id=m></p></div>'+foot}
 function newpwView(){A.innerHTML='<h2>Nueva contraseña</h2><div class=box><input id=np type=password placeholder="Nueva contraseña (mín. 6)"><button class=big data-a=setpw>Guardar</button><p id=m></p></div>'}
 function setup(){A.innerHTML='<h2>Completa tu perfil</h2><div class=box><input id=nm maxlength=40 placeholder="Nombre"><select id=gd><option value=man>Hombre</option><option value=woman>Mujer</option><option value=other>Otro</option></select><label><small>Fecha de nacimiento (no se muestra a nadie)</small></label><input id=bd type=date><textarea id=bi maxlength=300 placeholder="Sobre ti (opcional)"></textarea><button class=big data-a=saveprof>Guardar</button><p id=m></p></div>'+foot}
-function shell(t,h){clearInterval(timer);A.innerHTML='<div class=top><span class=brand><img src=logo.svg alt="" width=36 height=36><span class=logo>Tin<span>gym</span></span></span><span><button class=l data-a=bell title="Avisos">{{bell:20}}<span class=bdg id=bd style="display:none"></span></button> <button class=l data-a=out>Salir</button></span></div><div class=nav>'+[['disc','Descubrir'],['chats','Matches'],['prof','Perfil'],['rev','Opiniones'],['faq','FAQ']].map(k=>'<button class="'+(k[0]==t?'on':'')+'" data-a=tab data-v='+k[0]+'>{{'+NI[k[0]]+':18}}<span>'+k[1]+'</span><span class=bdg id=nb-'+k[0]+' style="display:none"></span></button>').join('')+'</div><p id=m></p>'+h+foot;updBadges()}
+function shell(t,h){clearInterval(timer);A.innerHTML='<div class=top><span class=brand><img src=logo.svg alt="" width=36 height=36><span class=logo>Gym<span>&amp;Love</span></span></span><span><button class=l data-a=bell title="Avisos">{{bell:20}}<span class=bdg id=bd style="display:none"></span></button> <button class=l data-a=out>Salir</button></span></div><div class=nav>'+[['disc','Descubrir'],['chats','Matches'],['prof','Perfil'],['rev','Opiniones'],['faq','FAQ']].map(k=>'<button class="'+(k[0]==t?'on':'')+'" data-a=tab data-v='+k[0]+'>{{'+NI[k[0]]+':18}}<span>'+k[1]+'</span><span class=bdg id=nb-'+k[0]+' style="display:none"></span></button>').join('')+'</div><p id=m></p>'+h+foot;updBadges()}
 
 async function boot(){if(busy){again=1;return}busy=1;try{await boot2()}finally{busy=0;if(again){again=0;boot()}}}
 const PC='id,display_name,gender,bio,hobbies,studies,job,height_cm,weight_kg,level,schedule,zone_km';
@@ -322,7 +322,7 @@ function updBadges(){
  const nm=un.filter(n=>n.type=='message'||n.type=='match').reduce((s,n)=>s+((n.data&&n.data.n)||1),0),nl=un.filter(n=>n.type=='like'||n.type=='daily').length;
  const b1=$('#nb-chats');if(b1){b1.textContent=nm||'';b1.style.display=nm?'inline-block':'none'}
  const b2=$('#nb-disc');if(b2){b2.textContent=nl?'•':'';b2.style.display=nl?'inline-block':'none'}
- document.title=(cnt?'('+cnt+') ':'')+'Tingym · Entrena fácil. Conoce mejor.';
+ document.title=(cnt?'('+cnt+') ':'')+'Gym&Love · Entrena fácil. Conoce mejor.';
 }
 async function markRead(ids){if(!ids.length)return;await sb.from('notifications').update({read:true}).in('id',ids);notes.forEach(n=>{if(ids.includes(n.id))n.read=true});updBadges()}
 function toast(n){
@@ -388,7 +388,7 @@ async function tRev(){
  +d.map(x=>'<div class=box><span class=st>'+stars(x.rating)+'</span> <b>'+e(x.author_name)+'</b><br><small>'+e(x.comment||'')+'</small></div>').join(''));
 }
 function tFaq(){
- const Q=[['¿Qué es Tingym?','Una app para conocer a gente de tu propio gimnasio: deslizas perfiles, y si os gustáis los dos hacéis match y podéis hablar.'],
+ const Q=[['¿Qué es Gym&Love?','Una app para conocer a gente de tu propio gimnasio: deslizas perfiles, y si os gustáis los dos hacéis match y podéis hablar.'],
  ['¿Cuántos likes tengo?','12 likes gratis al día. Se renuevan cada día a medianoche. Dar «pasar» no cuenta. Muy pronto habrá un plan Premium con likes ilimitados.'],
  ['¿Qué fotos puedo subir?','Solo fotos tuyas hechas en el gimnasio (hasta 6). Las fotos que no cumplan esta norma se eliminarán.'],
  ['¿Cómo activo los avisos?','Pulsa la campana de arriba y luego «Activar avisos». Te avisaremos de matches, mensajes y likes. En iPhone, instala antes la app desde Safari: Compartir → Añadir a pantalla de inicio.'],['¿Qué es la insignia «Verificado»?','Si haces check-in desde la app estando en tu gimnasio, en 2 días distintos, recibes la insignia Verificado. Solo usamos tu ubicación en el momento de pulsar el botón, nunca en segundo plano. La insignia indica que entrenas allí, aunque no es una garantía absoluta.'],['¿Qué datos de mi perfil se ven?','Tus fotos, nombre, edad, hobbies, estudios, trabajo, nivel y horario. La altura y el peso solo se muestran si tú los rellenas. Tu fecha de nacimiento exacta no la ve nadie.'],
@@ -396,9 +396,9 @@ function tFaq(){
  ['¿Quién puede escribirme?','Solo las personas con las que hagas match, es decir, cuando os hayáis dado like los dos.'],
  ['¿Cómo bloqueo o denuncio a alguien?','Dentro del chat pulsa «Bloquear» o «Denunciar». También puedes escribirnos a '+MAIL+'.'],
  ['Mi gimnasio no aparece','Escríbenos a '+MAIL+' con el nombre y la ciudad y lo añadimos.'],
- ['¿Hay que ser mayor de edad?','Sí, solo pueden usar Tingym personas de 18 años o más.'],
+ ['¿Hay que ser mayor de edad?','Sí, solo pueden usar Gym&Love personas de 18 años o más.'],
  ['¿Cómo borro mi cuenta y mis datos?','Escríbenos a '+MAIL+' desde el email de tu cuenta y la eliminaremos junto con tus datos y fotos.'],
- ['¿Está afiliada a mi cadena de gimnasios?','No. Tingym es independiente. Los nombres de los centros solo sirven para identificar dónde entrenas.'],
+ ['¿Está afiliada a mi cadena de gimnasios?','No. Gym&Love es independiente. Los nombres de los centros solo sirven para identificar dónde entrenas.'],
  ['Quedar con desconocidos','Haz la primera cita en el propio gimnasio o en un lugar público, y avisa a alguien de confianza.']];
  shell('faq','<h3 style="margin-top:6px">Preguntas frecuentes</h3>'+Q.map(q=>'<details><summary>'+e(q[0])+'</summary><p>'+e(q[1])+'</p></details>').join(''));
 }
@@ -463,7 +463,7 @@ const act={
  setg(d){reg.gender=d.v;reg.step++;regView()},skip(){reg.bio='';reg.step++;regView()},
  next(){const f=$('#f'),v=f?f.value.trim():'';
   if(reg.step==0){if(v.length<2)return msg('Escribe tu nombre (mínimo 2 letras).');reg.name=v}
-  if(reg.step==1){const b=new Date(v),t=new Date();if(!v||isNaN(b))return msg('Indica tu fecha de nacimiento.');if(b>new Date(t.getFullYear()-18,t.getMonth(),t.getDate()))return msg('Tingym es solo para mayores de 18 años.');reg.bd=v}
+  if(reg.step==1){const b=new Date(v),t=new Date();if(!v||isNaN(b))return msg('Indica tu fecha de nacimiento.');if(b>new Date(t.getFullYear()-18,t.getMonth(),t.getDate()))return msg('Gym&Love es solo para mayores de 18 años.');reg.bd=v}
   if(reg.step==3)reg.bio=v;
   if(reg.step==4)return act.create();
   reg.step++;regView()},
