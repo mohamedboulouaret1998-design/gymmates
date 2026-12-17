@@ -1,5 +1,5 @@
 // Service worker: red primero, portada guardada para cuando no hay conexión, y avisos push.
-const C = 'gymlove-v1';
+const C = 'bisoufit-v1';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.add('./index.html')).then(() => self.skipWaiting()));
 });
@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data.json(); } catch (x) {}
-  e.waitUntil(self.registration.showNotification(d.title || 'Gym&Love', {
+  e.waitUntil(self.registration.showNotification(d.title || 'Bisoufit', {
     body: d.body || '',
     icon: 'icon-192.png',
     badge: 'icon-192.png',
