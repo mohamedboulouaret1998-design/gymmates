@@ -1,7 +1,7 @@
 // Service worker: red primero, portada guardada para cuando no hay conexión, y avisos push.
-const C = 'bisoufit-v1';
+const C = 'bisoufit-v2';
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(C).then(c => c.add('./index.html')).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(C).then(c => c.addAll(['./index.html','./icon-192.png','./logo-mark.png'])).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(
