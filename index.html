@@ -228,6 +228,10 @@ body:has(.nav) .pwa{bottom:calc(92px + env(safe-area-inset-bottom))}
 .rcb .dot{width:12px;height:12px;border-radius:50%;background:#ff3d57;animation:pulse 1s infinite}.rcb b{font-variant-numeric:tabular-nums;flex:1}
 .rcb button{border:0;border-radius:50%;width:42px;height:42px;font-size:18px;padding:0}.rcb .cn{background:#3a2a31;color:#fff}.rcb .sn{background:var(--ac);color:#0b0f12}
 .hint2{text-align:center;font-size:11.5px;color:var(--mut);margin:6px 0 0}
+.sk{display:flex;flex-direction:column;gap:12px;padding:6px 2px}
+.sk i{display:block;height:40px;border-radius:18px;background:linear-gradient(100deg,rgba(255,255,255,.06) 30%,rgba(255,255,255,.17) 50%,rgba(255,255,255,.06) 70%);background-size:220% 100%;animation:shm 1.3s linear infinite}
+.sk .l1{width:58%}.sk .l2{width:40%}.sk .r1{width:50%;align-self:flex-end;background-color:color-mix(in srgb,var(--ac) 18%,transparent)}.sk .r2{width:34%;align-self:flex-end}
+@keyframes shm{to{background-position:-220% 0}}
 </style></head><body><i class="blob b1"></i><i class="blob b2"></i><div id="a"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -543,7 +547,7 @@ async function openChat(d){
  const[mp,pp,mm]=await Promise.all([mainPhotos([d.id]),sb.from('profiles').select('hobbies,level,schedule').eq('id',d.id).maybeSingle(),sb.from('memberships').select('gym_id').eq('user_id',d.id)]);
  ch.gyms=gyms.filter(g=>mine.includes(g.id)&&(mm.data||[]).some(x=>x.gym_id==g.id)).map(g=>g.name);
  const gn=ch.gyms[0]||'';ch.sug=ideas(pp.data||{},gn);
- A.innerHTML='<div class=top><button class=l data-a=back>←</button><div class=who style="flex:1;margin-left:10px">'+avs(d.id,d.name,mp)+'<div><b style="font-size:19px">'+e(d.name)+'</b><br><small>'+(gn?'{{pin:14}} '+e(gn):'')+'</small></div></div><button class=l data-a=blk title="Bloquear">{{ban:20}}</button><button class=l data-a=rep title="Denunciar">{{alert:20}}</button></div><p id=m></p><div id=box></div><div id=ic class=ic>'+ch.sug.map((s,i)=>'<button data-a=idea data-v='+i+'>'+e(s)+'</button>').join('')+'</div><div id=pl></div><div id=em></div><div id=eb><span>✏️ Editando mensaje</span><button data-a=ecan>✕</button></div><div class=row id=ro><button class=l data-a=emot>{{smile:22}}</button><button class=l data-a=plan>{{cal:22}}</button><input id=mi maxlength=1000 placeholder="Escribe un mensaje…" autocomplete=off><button data-a=send id=sbtn style="display:none">{{send:20}}</button><button id=mic data-a=mic title="Nota de voz">🎙️</button></div><div class=rcb id=rcb><button class=cn data-a=rcan>🗑</button><span class=dot></span><b id=rt>0:00</b><span style="font-size:13px;opacity:.8">Grabando…</span><button class=sn data-a=rsend>➤</button></div><p class=hint2>Mantén pulsado un mensaje para reaccionar, editar o eliminar · doble toque = ❤️</p>';
+ A.innerHTML='<div class=top><button class=l data-a=back>←</button><div class=who style="flex:1;margin-left:10px">'+avs(d.id,d.name,mp)+'<div><b style="font-size:19px">'+e(d.name)+'</b><br><small>'+(gn?'{{pin:14}} '+e(gn):'')+'</small></div></div><button class=l data-a=blk title="Bloquear">{{ban:20}}</button><button class=l data-a=rep title="Denunciar">{{alert:20}}</button></div><p id=m></p><div id=box><div class=sk><i class=l1></i><i class=r1></i><i class=l2></i><i class=r2></i><i class=l1></i></div></div><div id=ic class=ic>'+ch.sug.map((s,i)=>'<button data-a=idea data-v='+i+'>'+e(s)+'</button>').join('')+'</div><div id=pl></div><div id=em></div><div id=eb><span>✏️ Editando mensaje</span><button data-a=ecan>✕</button></div><div class=row id=ro><button class=l data-a=emot>{{smile:22}}</button><button class=l data-a=plan>{{cal:22}}</button><input id=mi maxlength=1000 placeholder="Escribe un mensaje…" autocomplete=off><button data-a=send id=sbtn style="display:none">{{send:20}}</button><button id=mic data-a=mic title="Nota de voz">🎙️</button></div><div class=rcb id=rcb><button class=cn data-a=rcan>🗑</button><span class=dot></span><b id=rt>0:00</b><span style="font-size:13px;opacity:.8">Grabando…</span><button class=sn data-a=rsend>➤</button></div><p class=hint2>Mantén pulsado un mensaje para reaccionar, editar o eliminar · doble toque = ❤️</p>';
  loadMsgs();timer=setInterval(loadMsgs,4000);
  sb.from('notifications').update({read:true}).eq('read',false).contains('data',{cid:d.cid}).then(loadNotes);
 }
@@ -572,10 +576,10 @@ async function loadMsgs(){
  ch.L=L;ch.RX=RX;
  const ic=$('#ic');if(ic)ic.style.display=L.length?'none':'flex';
  const sig=L.map(x=>x.id+(x.edited_at||'')+(x.deleted_at||'')+(RX[x.id]||[]).map(y=>y.user_id.slice(0,4)+y.emoji).sort().join('')).join('|');
- if(sig===ch.sig&&b.innerHTML)return;
- ch.sig=sig;const st=b.scrollTop;
- b.innerHTML=L.length?L.map(msgH).join(''):'<p class=t style="text-align:center;margin-top:18%">Rompe el hielo<br>Toca una idea o propón un plan de entreno</p>';
- if(L.length!=ch.n){b.scrollTop=b.scrollHeight;ch.n=L.length}else b.scrollTop=st;
+ const bb=$('#box');if(ch.ready&&sig===ch.sig&&bb&&bb.querySelector('.mw,.t'))return;
+ const b2=$('#box');if(!b2)return;ch.ready=1;ch.sig=sig;const st=b2.scrollTop;
+ b2.innerHTML=L.length?L.map(msgH).join(''):'<p class=t style="text-align:center;margin-top:18%">Rompe el hielo<br>Toca una idea o propón un plan de entreno</p>';
+ if(L.length!=ch.n){b2.scrollTop=b2.scrollHeight;ch.n=L.length}else b2.scrollTop=st;
  vsync();
 }
 function vsync(){if(!VA)return;document.querySelectorAll('.vm').forEach(m=>{const on=m.dataset.p==VA.p,bt=m.querySelector('.vp');if(bt)bt.textContent=on&&!VA.a.paused?'❚❚':'▶';if(on)vprog(m)})}
