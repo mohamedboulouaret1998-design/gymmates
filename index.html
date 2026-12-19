@@ -232,8 +232,15 @@ body:has(.nav) .pwa{bottom:calc(92px + env(safe-area-inset-bottom))}
 .sk i{display:block;height:40px;border-radius:18px;background:linear-gradient(100deg,rgba(255,255,255,.06) 30%,rgba(255,255,255,.17) 50%,rgba(255,255,255,.06) 70%);background-size:220% 100%;animation:shm 1.3s linear infinite}
 .sk .l1{width:58%}.sk .l2{width:40%}.sk .r1{width:50%;align-self:flex-end;background-color:color-mix(in srgb,var(--ac) 18%,transparent)}.sk .r2{width:34%;align-self:flex-end}
 @keyframes shm{to{background-position:-220% 0}}
+.em{width:1.2em;height:1.2em;vertical-align:-.22em;display:inline-block;margin:0 .04em;-webkit-user-drag:none;pointer-events:none}
+.rxbar .em{width:34px;height:34px;vertical-align:middle;pointer-events:auto}.rxp .em{width:1.15em;height:1.15em}
+.emo span .em{width:30px;height:30px;vertical-align:middle;pointer-events:none}.emo span{display:inline-flex}
+#mic .em{width:24px;height:24px;vertical-align:middle}.rcb button .em{width:22px;height:22px}
+.acl button .em{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
+.hint2 .em{width:1.1em;height:1.1em}
 </style></head><body><i class="blob b1"></i><i class="blob b2"></i><div id="a"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src=emo.js></script>
 <script>
 const sb=supabase.createClient('https://pausnkeraqhbshigtkiz.supabase.co','sb_publishable_et7kiG1l_QxWNGzAGUJkew_JRKL-VDa');
 let me,prof,gyms=[],mine=[],gf='all',df='',timer,ch,rv={rating:5,comment:''},reg={step:0,name:'',bd:'',gender:'',bio:'',email:''},hold=0,rec=0,busy=0,again=0,deck=[],di=0,pi=0,left=0,urls={},myN=0,tx=null,hb=[],hbInit=0,lastMatch=null,vf=false,notes=[],chan=null,toastT=null;
@@ -492,7 +499,7 @@ async function tChats(){
  const[n,mp,ms]=await Promise.all([names(o),mainPhotos(o),d.length?sb.from('messages').select('connection_id,body,sender_id,created_at').in('connection_id',d.map(x=>x.id)).order('created_at',{ascending:false}).limit(200):Promise.resolve({data:[]})]);
  const last={};(ms.data||[]).forEach(m=>{if(!last[m.connection_id])last[m.connection_id]=m});
  const rowH=(x,i)=>{const l=last[x.id],nm=n[o[i]]||'Usuario',turn=!l||l.sender_id!=me.id;
-  return '<div class="card crow'+(turn?' turn':'')+'" data-a=chat data-cid='+x.id+' data-id='+o[i]+' data-name="'+e(nm)+'"><div class=who>'+avs(o[i],nm,mp)+'<div><b style="font-size:18px">'+e(nm)+'</b><br><small>'+(l?e((l.sender_id==me.id?'Tú: ':'')+l.body.slice(0,38)):'¡Nuevo match! Rompe el hielo')+'</small></div></div><span style="color:var(--ac)">{{chev:22}}</span></div>'};
+  return '<div class="card crow'+(turn?' turn':'')+'" data-a=chat data-cid='+x.id+' data-id='+o[i]+' data-name="'+e(nm)+'"><div class=who>'+avs(o[i],nm,mp)+'<div><b style="font-size:18px">'+e(nm)+'</b><br><small>'+(l?EH(e((l.sender_id==me.id?'Tú: ':'')+l.body.slice(0,38))):'¡Nuevo match! Rompe el hielo')+'</small></div></div><span style="color:var(--ac)">{{chev:22}}</span></div>'};
  const T=[],W2=[];d.forEach((x,i)=>{const l=last[x.id];((!l||l.sender_id!=me.id)?T:W2).push(rowH(x,i))});
  const sec=(id,tt,L)=>L.length?'<div class="hs" data-a=hs data-v='+id+'>'+tt+' <small>'+L.length+'</small><i>▾</i></div><div id=hs-'+id+'>'+L.join('')+'</div>':'';
  shell('chats',(sec('t','Te toca',T)+sec('w','Esperando respuesta',W2))||'<p class=t>Aún no tienes matches. Dale like a gente de tu gimnasio en «Descubrir».</p>');
@@ -547,10 +554,11 @@ async function openChat(d){
  const[mp,pp,mm]=await Promise.all([mainPhotos([d.id]),sb.from('profiles').select('hobbies,level,schedule').eq('id',d.id).maybeSingle(),sb.from('memberships').select('gym_id').eq('user_id',d.id)]);
  ch.gyms=gyms.filter(g=>mine.includes(g.id)&&(mm.data||[]).some(x=>x.gym_id==g.id)).map(g=>g.name);
  const gn=ch.gyms[0]||'';ch.sug=ideas(pp.data||{},gn);
- A.innerHTML='<div class=top><button class=l data-a=back>←</button><div class=who style="flex:1;margin-left:10px">'+avs(d.id,d.name,mp)+'<div><b style="font-size:19px">'+e(d.name)+'</b><br><small>'+(gn?'{{pin:14}} '+e(gn):'')+'</small></div></div><button class=l data-a=blk title="Bloquear">{{ban:20}}</button><button class=l data-a=rep title="Denunciar">{{alert:20}}</button></div><p id=m></p><div id=box><div class=sk><i class=l1></i><i class=r1></i><i class=l2></i><i class=r2></i><i class=l1></i></div></div><div id=ic class=ic>'+ch.sug.map((s,i)=>'<button data-a=idea data-v='+i+'>'+e(s)+'</button>').join('')+'</div><div id=pl></div><div id=em></div><div id=eb><span>✏️ Editando mensaje</span><button data-a=ecan>✕</button></div><div class=row id=ro><button class=l data-a=emot>{{smile:22}}</button><button class=l data-a=plan>{{cal:22}}</button><input id=mi maxlength=1000 placeholder="Escribe un mensaje…" autocomplete=off><button data-a=send id=sbtn style="display:none">{{send:20}}</button><button id=mic data-a=mic title="Nota de voz">🎙️</button></div><div class=rcb id=rcb><button class=cn data-a=rcan>🗑</button><span class=dot></span><b id=rt>0:00</b><span style="font-size:13px;opacity:.8">Grabando…</span><button class=sn data-a=rsend>➤</button></div><p class=hint2>Mantén pulsado un mensaje para reaccionar, editar o eliminar · doble toque = ❤️</p>';
+ A.innerHTML='<div class=top><button class=l data-a=back>←</button><div class=who style="flex:1;margin-left:10px">'+avs(d.id,d.name,mp)+'<div><b style="font-size:19px">'+e(d.name)+'</b><br><small>'+(gn?'{{pin:14}} '+e(gn):'')+'</small></div></div><button class=l data-a=blk title="Bloquear">{{ban:20}}</button><button class=l data-a=rep title="Denunciar">{{alert:20}}</button></div><p id=m></p><div id=box><div class=sk><i class=l1></i><i class=r1></i><i class=l2></i><i class=r2></i><i class=l1></i></div></div><div id=ic class=ic>'+ch.sug.map((s,i)=>'<button data-a=idea data-v='+i+'>'+EH(e(s))+'</button>').join('')+'</div><div id=pl></div><div id=em></div><div id=eb><span>'+EH('✏️')+' Editando mensaje</span><button data-a=ecan>✕</button></div><div class=row id=ro><button class=l data-a=emot>{{smile:22}}</button><button class=l data-a=plan>{{cal:22}}</button><input id=mi maxlength=1000 placeholder="Escribe un mensaje…" autocomplete=off><button data-a=send id=sbtn style="display:none">{{send:20}}</button><button id=mic data-a=mic title="Nota de voz">'+EH('🎙️')+'</button></div><div class=rcb id=rcb><button class=cn data-a=rcan>'+EH('🗑️')+'</button><span class=dot></span><b id=rt>0:00</b><span style="font-size:13px;opacity:.8">Grabando…</span><button class=sn data-a=rsend>➤</button></div><p class=hint2>Mantén pulsado un mensaje para reaccionar, editar o eliminar · doble toque = '+EH('❤️')+'</p>';
  loadMsgs();timer=setInterval(loadMsgs,4000);
  sb.from('notifications').update({read:true}).eq('read',false).contains('data',{cid:d.cid}).then(loadNotes);
 }
+const EH=s=>window.emoHtml?emoHtml(s):s;const EI=k=>(window.emoImg&&emoImg(k))||k;
 const vurls={};let RC=null,VA=null,lpT=0,lpTm=null,tapM='',tapT=0;
 const RXS=['❤️','😂','😮','😢','👍','🔥'];
 const fmtD=ms=>{const s=Math.max(1,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -558,10 +566,10 @@ function wave(id){let s=0;for(const c of id)s=(s*31+c.charCodeAt(0))>>>0;return 
 function voiceH(x){return '<div class=vm data-p="'+e(x.audio_path||'')+'"><button class=vp data-a=vplay data-p="'+e(x.audio_path||'')+'">▶</button><div class=wv>'+wave(x.id).map(v=>'<i style="height:'+v+'px"></i>').join('')+'</div><span class=vd>'+fmtD(x.audio_ms||1000)+'</span></div>'}
 function msgH(x){
  const mine=x.sender_id==me.id,t=new Date(x.created_at).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
- const inner=x.deleted_at?'Mensaje eliminado':x.kind=='voice'?voiceH(x):e(x.body);
+ const inner=x.deleted_at?'Mensaje eliminado':x.kind=='voice'?voiceH(x):EH(e(x.body));
  const rx=ch.RX[x.id]||[],g={};rx.forEach(y=>g[y.emoji]=(g[y.emoji]||0)+1);
  const ks=Object.keys(g),mr=rx.some(y=>y.user_id==me.id);
- const pills=ks.length?'<div class="rxp'+(mr?' mi':'')+'" data-a=mopen data-mid="'+x.id+'">'+ks.map(k=>k+(g[k]>1?'<i>'+g[k]+'</i>':'')).join('')+'</div>':'';
+ const pills=ks.length?'<div class="rxp'+(mr?' mi':'')+'" data-a=mopen data-mid="'+x.id+'">'+ks.map(k=>EI(k)+(g[k]>1?'<i>'+g[k]+'</i>':'')).join('')+'</div>':'';
  return '<div class="mw'+(mine?' me':'')+(ks.length?' hasr':'')+'" data-mid="'+x.id+'"><div class="b'+(mine?' me':'')+(x.deleted_at?' dl':'')+'">'+inner+'<small>'+(x.edited_at&&!x.deleted_at?'editado · ':'')+t+'</small></div>'+pills+'</div>'}
 async function loadMsgs(){
  const b=$('#box');if(!b||!ch)return;
@@ -602,10 +610,10 @@ function openSheet(mid){
  const mine=x.sender_id==me.id,my=((ch.RX[mid]||[]).find(y=>y.user_id==me.id)||{}).emoji;
  let ac='';
  if(!x.deleted_at){
-  if(x.kind!='voice')ac+='<button data-a=mcopy data-mid="'+mid+'">📋 Copiar</button>';
-  if(mine&&x.kind!='voice')ac+='<button data-a=medit data-mid="'+mid+'">✏️ Editar</button>';
-  if(mine)ac+='<button class=rd2 data-a=mdel data-mid="'+mid+'" id=mdb>🗑 Eliminar</button>'}
- document.body.insertAdjacentHTML('beforeend','<div class=bk data-a=shx></div><div class=shb>'+(x.deleted_at?'':'<div class=rxbar>'+RXS.map(k=>'<span class="'+(my==k?'on':'')+'" data-a=mrx data-mid="'+mid+'" data-v="'+k+'">'+k+'</span>').join('')+'</div>')+(ac?'<div class=acl>'+ac+'</div>':'')+'</div>')}
+  if(x.kind!='voice')ac+='<button data-a=mcopy data-mid="'+mid+'">'+EH('📋')+' Copiar</button>';
+  if(mine&&x.kind!='voice')ac+='<button data-a=medit data-mid="'+mid+'">'+EH('✏️')+' Editar</button>';
+  if(mine)ac+='<button class=rd2 data-a=mdel data-mid="'+mid+'" id=mdb>'+EH('🗑️')+' Eliminar</button>'}
+ document.body.insertAdjacentHTML('beforeend','<div class=bk data-a=shx></div><div class=shb>'+(x.deleted_at?'':'<div class=rxbar>'+RXS.map(k=>'<span class="'+(my==k?'on':'')+'" data-a=mrx data-mid="'+mid+'" data-v="'+k+'">'+EI(k)+'</span>').join('')+'</div>')+(ac?'<div class=acl>'+ac+'</div>':'')+'</div>')}
 async function reactTo(mid,em){
  const r=await sb.rpc('react_message',{p_id:mid,p_emoji:em});closeSheet();if(r.error)return msg(er(r.error.message));
  const a=(ch.RX[mid]=(ch.RX[mid]||[]).filter(y=>y.user_id!=me.id));if(!(r.error)&&em)a.push({message_id:mid,user_id:me.id,emoji:em});ch.sig='';loadMsgs()}
@@ -624,14 +632,32 @@ async function micStart(){
  r.iv=setInterval(()=>{const d=Date.now()-r.t0;const t=$('#rt');if(t)t.textContent=fmtD(d).replace(/^0:0?(\d)$/,'0:0$1');if(d>=120000)micStop(true)},250)
 }
 function micStop(send){const r=RC;if(!r)return;RC=null;clearInterval(r.iv);r.cancel=!send;try{if(r.mr.state!='inactive')r.mr.stop();else micDone(r)}catch(x){micDone(r)}}
+let lameP=null;
+function loadLame(){if(window.lamejs)return Promise.resolve();return lameP||(lameP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='lame.min.js';s.onload=ok;s.onerror=()=>{lameP=null;ko(new Error('lame'))};document.head.appendChild(s)}))}
+async function toMp3(blob){
+ await loadLame();
+ const buf=await blob.arrayBuffer(),AC=window.AudioContext||window.webkitAudioContext,ac=new AC();
+ let au;try{au=await new Promise((ok,ko)=>{const p=ac.decodeAudioData(buf,ok,ko);if(p&&p.catch)p.catch(ko)})}finally{if(ac.close)ac.close()}
+ const SR=24000,oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,Math.max(1,Math.ceil(au.duration*SR)),SR),src=oc.createBufferSource();
+ src.buffer=au;src.connect(oc.destination);src.start();
+ const rb=await new Promise((ok,ko)=>{oc.oncomplete=e=>ok(e.renderedBuffer);const p=oc.startRendering();if(p&&p.then)p.then(ok,ko)});
+ const f=rb.getChannelData(0),pcm=new Int16Array(f.length);
+ for(let i=0;i<f.length;i++){const v=Math.max(-1,Math.min(1,f[i]));pcm[i]=v<0?v*32768:v*32767}
+ const enc=new lamejs.Mp3Encoder(1,SR,48),parts=[];
+ for(let i=0,n=0;i<pcm.length;i+=1152,n++){const c=enc.encodeBuffer(pcm.subarray(i,i+1152));if(c.length)parts.push(new Uint8Array(c));if(n%80==79)await new Promise(r=>setTimeout(r))}
+ const t=enc.flush();if(t.length)parts.push(new Uint8Array(t));
+ const out=new Blob(parts,{type:'audio/mpeg'});if(!out.size)throw new Error('vacío');return out}
 async function micDone(r){
  r.st.getTracks().forEach(t=>t.stop());if($('#ro'))recUI(false);
  if(r.cancel)return;
  const dur=Math.min(Date.now()-r.t0,120000);if(dur<700)return msg('Mantén un poco más para grabar.');
  if(!ch||ch.cid!=r.cid)return;
- const blob=new Blob(r.chunks,{type:r.mt}),ext=r.mt.includes('mp4')?'m4a':r.mt.includes('ogg')?'ogg':'webm',path=r.cid+'/'+crypto.randomUUID()+'.'+ext;
+ let blob=new Blob(r.chunks,{type:r.mt}),mt=r.mt,ext=r.mt.includes('mp4')?'m4a':r.mt.includes('ogg')?'ogg':'webm';
+ msg('Preparando nota de voz…');
+ try{blob=await toMp3(blob);mt='audio/mpeg';ext='mp3'}catch(x){}
+ const path=r.cid+'/'+crypto.randomUUID()+'.'+ext;
  msg('Enviando nota de voz…');
- const u=await sb.storage.from('voices').upload(path,blob,{contentType:r.mt});
+ const u=await sb.storage.from('voices').upload(path,blob,{contentType:mt});
  if(u.error)return msg(er(u.error.message));
  const m=await sb.from('messages').insert({connection_id:r.cid,sender_id:me.id,body:'🎤 Mensaje de voz',kind:'voice',audio_path:path,audio_ms:dur});
  if(m.error){await sb.storage.from('voices').remove([path]);return msg(er(m.error.message))}
@@ -696,7 +722,7 @@ const act={
   const r=await sb.from('profiles').update(o).eq('id',me.id);if(ok(r)){Object.assign(prof,o);msg('Perfil guardado');window.scrollTo({top:0,behavior:'smooth'})}},
  chat:openChat,back(){tChats()},
  idea(d){const i=$('#mi');i.value=ch.sug[+d.v]||'';i.focus()},
- emot(){const m=$('#em');m.innerHTML=m.innerHTML?'':'<div class=emo>'+EMO.map(x=>'<span data-a=emo data-v="'+x+'">'+x+'</span>').join('')+'</div>'},
+ emot(){const m=$('#em');m.innerHTML=m.innerHTML?'':'<div class=emo>'+EMO.map(x=>'<span data-a=emo data-v="'+x+'">'+EI(x)+'</span>').join('')+'</div>'},
  emo(d){const i=$('#mi');i.value+=d.v;i.focus()},
  plan(){const p=$('#pl');if(p.innerHTML){p.innerHTML='';return}
   const days=Array.from({length:7},(_,i)=>{const t=new Date(Date.now()+i*864e5),l=i==0?'Hoy':i==1?'Mañana':t.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'short'});return '<option>'+e(l.charAt(0).toUpperCase()+l.slice(1))+'</option>'}).join('');
@@ -728,7 +754,7 @@ const act={
  mcopy(d){const x=(ch.L||[]).find(m=>m.id==d.mid);closeSheet();if(x&&navigator.clipboard)navigator.clipboard.writeText(x.body).then(()=>msg('Copiado.'),()=>{})},
  medit(d){const x=(ch.L||[]).find(m=>m.id==d.mid);closeSheet();if(!x)return;ch.edit=x.id;const i=$('#mi');i.value=x.body;$('#eb').style.display='flex';setMode();i.focus()},
  ecan(){ch.edit=null;$('#mi').value='';$('#eb').style.display='none';setMode()},
- async mdel(d){const b=$('#mdb');if(b&&!b.dataset.c){b.dataset.c=1;b.textContent='⚠️ Toca otra vez para eliminar para ambos';return}
+ async mdel(d){const b=$('#mdb');if(b&&!b.dataset.c){b.dataset.c=1;b.innerHTML=EH('⚠️')+' Toca otra vez para eliminar para ambos';return}
   const r=await sb.rpc('delete_message',{p_id:d.mid});closeSheet();if(r.error)return msg(er(r.error.message));ch.sig='';loadMsgs()},
  async blk(){if(!confirm('¿Bloquear a '+ch.name+'? No podréis veros ni escribiros.'))return;const r=await sb.from('blocks').insert({blocker_id:me.id,blocked_id:ch.other});if(ok(r))tChats()},
  async rep(){const t=prompt('¿Por qué denuncias a '+ch.name+'?');if(!t||t.trim().length<3)return;const r=await sb.from('reports').insert({reporter_id:me.id,reported_id:ch.other,reason:t.trim()});if(ok(r))msg('Denuncia enviada. Gracias.')},
