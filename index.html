@@ -389,7 +389,10 @@ async function boot2(){
  if(rec)return;
  await loadCfg();
  const{data:{session}}=await sb.auth.getSession();
- if(!session){me=null;if(hold)return;return welcome()}
+ if(!session){me=null;if(hold)return;
+  const q=new URLSearchParams(location.search+'&'+location.hash.replace(/^#/,'')),ed=q.get('error_description')||(q.get('error')?'error':'');
+  if(ed){history.replaceState(null,'',location.pathname);loginView();return msg(/secret|invalid_client|exchange external code/i.test(ed)?'No se pudo entrar con Google (error de configuración). Prueba con tu email mientras lo arreglamos.':'No se pudo iniciar sesión: '+ed.replace(/\+/g,' '))}
+  return welcome()}
  hold=0;me=session.user;
  const p=await sb.from('profiles').select(PC).eq('id',me.id).maybeSingle();
  prof=p.data;
