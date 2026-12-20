@@ -842,7 +842,7 @@ const act={
  async out(){try{const reg=await navigator.serviceWorker.getRegistration(),sub=reg&&await reg.pushManager.getSubscription();if(sub)await sb.rpc('remove_push_subscription',{p_endpoint:sub.endpoint})}catch(x){}if(chan){sb.removeChannel(chan);chan=null}notes=[];await sb.auth.signOut();df='';urls={};hbInit=0},
  async setback(){su={};try{await sb.auth.signOut()}catch(x){}me=null;prof=null;welcome()},
  async saveprof(){const nm=$('#nm').value.trim(),bd=$('#bd').value,b=new Date(bd),t=new Date();if(nm.length<2)return msg('Escribe tu nombre (mínimo 2 letras).');if(!bd||isNaN(b))return msg('Indica tu fecha de nacimiento.');if(b>new Date(t.getFullYear()-18,t.getMonth(),t.getDate()))return msg('Bisoufit es solo para mayores de 18 años.');if(!$('#tc').checked)return msg('Debes aceptar los términos para continuar.');
-  const r=await sb.from('profiles').insert({id:me.id,display_name:$('#nm').value.trim(),gender:$('#gd').value,interested_in:$('#it').value,birth_date:$('#bd').value,bio:$('#bi').value.trim()||null});if(ok(r))boot()},
+  const r=await sb.from('profiles').insert({id:me.id,display_name:$('#nm').value.trim(),gender:$('#gd').value,interested_in:$('#it').value,birth_date:$('#bd').value,bio:$('#bi').value.trim()||null});if(r.error&&/duplicate|profiles_pkey/i.test(r.error.message||''))return boot();if(ok(r))boot()},
  tab(d){({disc:tDisc,chats:tChats,prof:tProf,rev:tRev,faq:tFaq})[d.v]()},
  flt(d){gf=d.v;tDisc()},
  ph(d){const n=(deck[di]&&deck[di].photos||[]).length;pi=Math.max(0,Math.min(n-1,pi+ +d.v));renderCard()},
