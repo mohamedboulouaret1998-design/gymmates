@@ -421,7 +421,7 @@ async function tDisc(){
  const c=await sb.from('photos').select('id',{count:'exact',head:true}).eq('user_id',me.id);myN=c.count||0;
  if(!myN)return shell('disc','<div class=box><b style="font-size:20px">{{camera:20}} Sube al menos una foto</b><br><small>Para aparecer y ver a otras personas necesitas una foto tuya hecha en el gimnasio.</small><br><button data-a=tab data-v=prof>Subir foto</button></div>');
  const[d,l,vv]=await Promise.all([sb.rpc('get_deck',{p_gym:df||null,p_gender:gf=='all'?null:gf,p_verified:vf}),sb.rpc('likes_left'),sb.rpc('my_verification')]);
- deck=d.data||[];di=0;pi=0;left=l.data;keepLook=false;
+ deck=d.data||[];if(d.error)console.warn(d.error.message);di=0;pi=0;left=l.data;keepLook=false;
  await sign(deck.flatMap(x=>x.photos||[]));
  const opts='<option value="">Todos los gimnasios (el tuyo primero)</option>'+gyms.filter(g=>mine.includes(g.id)).map(g=>'<option value='+g.id+(g.id==df?' selected':'')+'>'+e(g.name)+'</option>').join('');
  shell('disc','<select id=dg>'+opts+'</select><div style="margin:8px 0">'+[['all','Todos'],['man','Hombres'],['woman','Mujeres']].map(f=>'<button class="f '+(f[0]==gf?'on':'')+'" data-a=flt data-v='+f[0]+'>'+f[1]+'</button>').join('')+'<button class="f '+(vf?'on':'')+'" data-a=vf>{{badge:16}} Verificados</button><span id=lk class=lk></span></div>'+((vv.data||[]).some(x=>x.verified)?'':'<div class=box style="padding:12px"><b>{{badge:18}} Verifícate</b><br><small>Haz check-in en tu gimnasio desde «Perfil» y recibe la insignia Verificado.</small></div>')+'<div id=cd></div>');
@@ -445,7 +445,7 @@ async function doSwipe(like){
  const d=deck[di];if(!d)return;
  {const sw=$('#sw');if(sw)sw.classList.add(like?'fr':'fl');if(like)burst();await new Promise(r=>setTimeout(r,300))}
  const r=await sb.rpc('swipe',{p_target:d.id,p_like:like});
- if(r.error)return msg(er(r.error.message));
+ if(r.error){renderCard();return msg('No se pudo guardar. Inténtalo de nuevo.')}
  const j=r.data||{};
  if(j.error=='limit'){left=0;keepLook=false;return renderCard()}
  left=j.left;di++;pi=0;renderCard();
