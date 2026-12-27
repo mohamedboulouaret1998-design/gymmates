@@ -321,7 +321,29 @@ html .rdays button.on,html .rmus button.on{background:linear-gradient(90deg,#ff8
 @keyframes lvfill{from{width:0}}@keyframes lvshine{55%,100%{transform:translateX(100%)}}
 #lvbox .lvb{background:rgba(128,128,128,.25);height:20px;border-radius:20px}#lvbox .lvt{font-size:17px;margin:12px 0 8px}
 .tdy small{color:#ffd2a8;opacity:1}
-</style></head><body><i class="blob b1"></i><i class="blob b2"></i><div id="a"></div>
+/* efectos vivos */
+.bgfx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bgfx i{position:absolute;bottom:-60px;font-style:normal;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(-20deg);opacity:0}10%,80%{opacity:.16}100%{transform:translateY(-112vh) rotate(25deg);opacity:0}}
+#a{position:relative;z-index:1}
+.stamp{position:fixed;left:50%;top:44%;z-index:75;pointer-events:none;width:120px;height:120px;margin:-60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#ff8a1f,#ff3d81);box-shadow:0 14px 44px rgba(255,61,129,.5);animation:stamp .85s cubic-bezier(.2,1.3,.4,1) forwards}
+.stamp.no{background:#232a31;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.stamp::after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid #ff5a78;animation:ring .8s ease-out forwards}
+.stamp.no::after{border-color:#8b96a0}
+@keyframes stamp{0%{transform:scale(0) rotate(-30deg);opacity:0}35%{transform:scale(1.15) rotate(6deg);opacity:1}55%,75%{transform:scale(1);opacity:1}100%{transform:scale(.7) translateY(-70px);opacity:0}}
+@keyframes ring{to{transform:scale(2.4);opacity:0}}
+.cm{position:fixed;left:50%;top:54%;z-index:60;pointer-events:none;width:min(86vw,340px);transform:translateX(-50%);text-align:center;padding:14px 14px 12px;border-radius:26px;background:rgba(18,22,28,.9);color:#fff;border:1.5px solid rgba(255,255,255,.2);box-shadow:0 18px 50px rgba(0,0,0,.4);animation:cm 3.6s ease forwards}
+.cm b{display:block;font-size:19px;margin-bottom:8px}
+.cm span{display:inline-block;margin:3px;padding:6px 12px;border-radius:99px;background:linear-gradient(90deg,#ff8a1f,#ff3d81);font-weight:800;font-size:14px;animation:pop .4s both}
+@keyframes cm{0%{opacity:0;transform:translate(-50%,30px) scale(.7)}10%{opacity:1;transform:translate(-50%,0) scale(1.05)}15%,82%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translate(-50%,-30px) scale(.92)}}
+.pq{margin:14px 0;padding:18px 16px;border-radius:22px;text-align:center;background:var(--card);border:1px solid var(--bd);animation:fadeUp .5s both}
+.pq i{display:block;font:800 40px/.8 Georgia,serif;font-style:normal;color:#ff5a4e}
+.pq small{display:block;font-weight:700;margin:4px 0}
+.pq b{display:block;font-size:23px;overflow-wrap:anywhere}
+.pq button{margin-top:12px;background:linear-gradient(90deg,#ff8a1f,#ff3d81);color:#fff;border:0;border-radius:99px;padding:10px 20px;font-weight:800}
+.pct{float:right;font:800 30px var(--ff)}
+@media(prefers-reduced-motion:reduce){.bgfx,.stamp{display:none}.cm{animation:none!important}}
+</style></head><body><i class="blob b1"></i><i class="blob b2"></i><div class="bgfx" id="bgfx" aria-hidden="true"></div><div id="a"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src=emo.js></script>
 <script>
@@ -468,10 +490,10 @@ async function tAj(){
  +'<div class=box><b>Ayuda y legal</b><br><button class=s data-a=tab data-v=faq>Preguntas frecuentes</button> <a href="mailto:'+MAIL+'">Contacto</a><br><small><a href="privacidad.html" target=_blank>Política de privacidad</a> · <a href="terminos.html" target=_blank>Términos</a></small></div>'
  +'<div class=box><button class=s data-a=out>Cerrar sesión</button><br><br><b>Eliminar mi cuenta</b><br><small>Se borran tu perfil, fotos, mensajes y matches. No se puede deshacer.</small><button class=s data-a=ajdel style="border-color:#ff5d5d;color:#ff8c8c">Eliminar mi cuenta</button><p id=m5></p></div>')}
 const TH={aj:'#ffffff',disc:'#ffffff',chats:'#ffffff',prof:'#ffffff',rev:'#ffffff',faq:'#ffffff',chat:'#ffffff'};
-function shell(t,h){clearInterval(timer);if(RC)micStop(false);document.body.dataset.t=t;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=TH[t]?(document.documentElement.dataset.th=='dark'?'#101216':TH[t]):'#0b0f12'}A.innerHTML='<div class=top><span class=brand><img src=logo-mark.png alt="" width=64 height=36><span class=logo>Bisou<span>fit</span></span></span><span><button class=l data-a=bell title="Avisos">{{bell:20}}<span class=bdg id=bd style="display:none"></span></button> <button class=l data-a=aj title="Ajustes">{{gear:20}}</button> <button class=l data-a=out>Salir</button></span></div><div class=nav>'+[['disc','Descubrir'],['chats','Matches'],['prof','Perfil'],['rev','Opiniones'],['faq','FAQ']].map(k=>'<button class="'+(k[0]==t?'on':'')+'" data-a=tab data-v='+k[0]+'>{{'+NI[k[0]]+':18}}<span>'+k[1]+'</span><span class=bdg id=nb-'+k[0]+' style="display:none"></span></button>').join('')+'</div><p id=m></p>'+h+foot;A.classList.remove('tin');void A.offsetWidth;A.classList.add('tin');updBadges()}
+function shell(t,h){cmOff();clearInterval(timer);if(RC)micStop(false);document.body.dataset.t=t;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=TH[t]?(document.documentElement.dataset.th=='dark'?'#101216':TH[t]):'#0b0f12'}A.innerHTML='<div class=top><span class=brand><img src=logo-mark.png alt="" width=64 height=36><span class=logo>Bisou<span>fit</span></span></span><span><button class=l data-a=bell title="Avisos">{{bell:20}}<span class=bdg id=bd style="display:none"></span></button> <button class=l data-a=aj title="Ajustes">{{gear:20}}</button> <button class=l data-a=out>Salir</button></span></div><div class=nav>'+[['disc','Descubrir'],['chats','Matches'],['prof','Perfil'],['rev','Opiniones'],['faq','FAQ']].map(k=>'<button class="'+(k[0]==t?'on':'')+'" data-a=tab data-v='+k[0]+'>{{'+NI[k[0]]+':18}}<span>'+k[1]+'</span><span class=bdg id=nb-'+k[0]+' style="display:none"></span></button>').join('')+'</div><p id=m></p>'+h+foot;A.classList.remove('tin');void A.offsetWidth;A.classList.add('tin');updBadges()}
 
 async function boot(){if(busy){again=1;return}busy=1;try{await boot2()}finally{busy=0;if(again){again=0;boot()}}}
-const PC='id,display_name,gender,interested_in,bio,hobbies,studies,job,height_cm,weight_kg,level,schedule,zone_km,routine';
+const PC='id,prompt_q,prompt_a,display_name,gender,interested_in,bio,hobbies,studies,job,height_cm,weight_kg,level,schedule,zone_km,routine';
 async function boot2(){
  if(rec)return;
  await loadCfg();
@@ -508,7 +530,7 @@ async function tDisc(){
  const[d,l,vv,bs]=await Promise.all([sb.rpc('get_deck',{p_gym:df||null,p_gender:gf=='all'?null:gf,p_verified:vf}),sb.rpc('likes_left'),sb.rpc('my_verification'),sb.rpc('review_bonus_status')]);bst=bs.data||'none';
  deck=d.data||[];if(d.error)console.warn(d.error.message);di=0;pi=0;left=l.data;keepLook=false;
  await sign(deck.flatMap(x=>x.photos||[]));
- if(deck.length){const rq=await sb.from('profiles').select('id,routine').in('id',deck.map(x=>x.id));(rq.data||[]).forEach(p=>{const x=deck.find(y=>y.id==p.id);if(x)x.routine=p.routine})}
+ if(deck.length){const rq=await sb.from('profiles').select('id,routine,prompt_q,prompt_a').in('id',deck.map(x=>x.id));(rq.data||[]).forEach(p=>{const x=deck.find(y=>y.id==p.id);if(x){x.routine=p.routine;x.prompt_q=p.prompt_q;x.prompt_a=p.prompt_a}})}
  const opts='<option value="">Todos los gimnasios (el tuyo primero)</option>'+gyms.filter(g=>mine.includes(g.id)).map(g=>'<option value='+g.id+(g.id==df?' selected':'')+'>'+e(g.name)+'</option>').join('');
  shell('disc','<select id=dg>'+opts+'</select><div style="margin:8px 0">'+[['all','Todos'],['man','Hombres'],['woman','Mujeres']].map(f=>'<button class="f '+(f[0]==gf?'on':'')+'" data-a=flt data-v='+f[0]+'>'+f[1]+'</button>').join('')+'<button class="f '+(vf?'on':'')+'" data-a=vf>{{badge:16}} Verificados</button><span id=lk class=lk></span></div>'+'<div id=cd></div>');
  renderCard();
@@ -533,12 +555,24 @@ function renderCard(){
  const l4=[d.height_cm?d.height_cm+' cm':'',d.weight_kg?d.weight_kg+' kg':''].filter(Boolean).join(' · ');
  const HI={Crossfit:'🏋️',Pesas:'🏋️',Yoga:'🧘',Pilates:'🤸',Calistenia:'💪',Boxeo:'🥊',Running:'🏃',Natación:'🏊',Ciclismo:'🚴',Senderismo:'🥾',Escalada:'🧗',Pádel:'🎾',Fútbol:'⚽',Baloncesto:'🏀',Cocinar:'🍳',Viajar:'✈️',Música:'🎵',Cine:'🎬',Videojuegos:'🎮',Lectura:'📚',Fotografía:'📷',Playa:'🏖️'};
  const hi=(d.hobbies||[]).map(h=>HI[h]).filter(Boolean).slice(0,3).map(x=>'<span>'+x+'</span>').join('');
- c.innerHTML=`<div class=dh><b>${e(d.display_name)}, ${d.age}</b>${d.verified?'<span class=vtag>{{check:12}} Verificado</span>':''}</div><div class="sw${d.same_gym?' same':''}" id=sw>${gt}<div class=ph style="background-image:url('${e(u)}')"></div><div class=dots>${ph.map((_,i)=>'<i class="'+(i==pi?'on':'')+'"></i>').join('')}</div><div class=tp data-a=ph data-v=-1 style="left:0"></div><div class=tp data-a=ph data-v=1 style="right:0"></div>${rtCodes(d.routine,today()).length?'<div class=tdy><small>'+e(tl('Hoy'))+'</small> '+rtText(d.routine,today())+'</div>':''}${LV[d.level]?'<div class="lvl'+(d.same_gym?' low':'')+'">'+lvBar(d.level)+'</div>':''}<div class=hbi>${hi}</div><button class="rd h" data-a=like aria-label="Me gusta">{{heart:30:currentColor}}</button></div><div class=acts><button class="rd x" data-a=pass aria-label="Pasar">{{x:28}}</button></div><div class=pin2>${d.bio?'<div class=bio>'+e(d.bio)+'</div>':''}<div class=vt>${[GL[d.gender],d.level?LV[d.level]:'',d.schedule?SC[d.schedule]:''].filter(Boolean).map(x=>'<span>'+e(x)+'</span>').join('')}${zt?'<span>{{pin:13}} '+e(zt)+'</span>':''}</div>${(d.hobbies||[]).slice(0,5).map(h=>'<span class=pill>'+e(h)+'</span>').join('')}${l3?'<div class=sub>{{cap:15}} '+l3+'</div>':''}${l4?'<div class=sub>{{ruler:15}} '+e(l4)+'</div>':''}${rtWeek(d.routine)}</div><p id=m></p>`;
+ c.innerHTML=`<div class=dh><b>${e(d.display_name)}, ${d.age}</b>${d.verified?'<span class=vtag>{{check:12}} Verificado</span>':''}</div><div class="sw${d.same_gym?' same':''}" id=sw>${gt}<div class=ph style="background-image:url('${e(u)}')"></div><div class=dots>${ph.map((_,i)=>'<i class="'+(i==pi?'on':'')+'"></i>').join('')}</div><div class=tp data-a=ph data-v=-1 style="left:0"></div><div class=tp data-a=ph data-v=1 style="right:0"></div>${rtCodes(d.routine,today()).length?'<div class=tdy><small>'+e(tl('Hoy'))+'</small> '+rtText(d.routine,today())+'</div>':''}${LV[d.level]?'<div class="lvl'+(d.same_gym?' low':'')+'">'+lvBar(d.level)+'</div>':''}<div class=hbi>${hi}</div><button class="rd h" data-a=like aria-label="Me gusta">{{heart:30:currentColor}}</button></div><div class=acts><button class="rd x" data-a=pass aria-label="Pasar">{{x:28}}</button></div><div class=pin2>${d.bio?'<div class=bio>'+e(d.bio)+'</div>':''}<div class=vt>${[GL[d.gender],d.level?LV[d.level]:'',d.schedule?SC[d.schedule]:''].filter(Boolean).map(x=>'<span>'+e(x)+'</span>').join('')}${zt?'<span>{{pin:13}} '+e(zt)+'</span>':''}</div>${(d.hobbies||[]).slice(0,5).map(h=>'<span class=pill>'+e(h)+'</span>').join('')}${l3?'<div class=sub>{{cap:15}} '+l3+'</div>':''}${l4?'<div class=sub>{{ruler:15}} '+e(l4)+'</div>':''}${PQ[d.prompt_q]&&d.prompt_a?'<div class=pq><i>“</i><small>'+e(tl(PQ[d.prompt_q]))+'</small><b>'+e(d.prompt_a)+'</b><button data-a=like>💪 '+e(tl('Me apunto'))+'</button></div>':''}${rtWeek(d.routine)}</div><p id=m></p>`;
+ showCommon(d);
 }
 function burst(){const b=document.createElement('div');b.className='hearts';const cs=['#ff5a78','#ff5a4e','#ff7a1a','#4cc9f0'];for(let i=0;i<14;i++){const s=document.createElement('i');s.textContent='\u2665';s.style.left=(30+Math.random()*40)+'%';s.style.color=cs[i%4];s.style.setProperty('--dx',(Math.random()*160-80)+'px');s.style.setProperty('--r',(Math.random()*60-30)+'deg');s.style.animationDelay=(Math.random()*.25)+'s';b.appendChild(s)}document.body.appendChild(b);setTimeout(()=>b.remove(),1500)}
+{const b=document.getElementById('bgfx'),I=['🏋️','❤️','💪','⚡','🔥','🤝','🥊','🏃','✨','🚴','❤️','💪'];if(b)b.innerHTML=I.map((x,i)=>'<i style="left:'+((i*83+7)%94)+'%;font-size:'+(20+(i*7)%22)+'px;animation-duration:'+(16+(i*5)%13)+'s;animation-delay:-'+((i*11)%23)+'s">'+x+'</i>').join('')}
+const PQ=['Mi ejercicio favorito','La canción con la que entreno','Mi meta de este año','Lo que menos me gusta del gym','Después de entrenar me como','Busco a alguien que'];
+function stamp(like){const o=document.createElement('div');o.className='stamp'+(like?'':' no');o.innerHTML=ico(like?'heart':'x',60,like?'currentColor':'none');document.body.appendChild(o);setTimeout(()=>o.remove(),900)}
+const cmSeen=new Set();let cmT=0;
+const cmOff=()=>{clearTimeout(cmT);document.querySelectorAll('.cm').forEach(x=>x.remove())};
+function common(d){const out=[];(d.hobbies||[]).filter(h=>(prof.hobbies||[]).includes(h)).slice(0,3).forEach(h=>out.push('<span>🤝 '+e(tl(h))+'</span>'));
+ const t=today(),mine2=rtCodes(prof.routine,t);rtCodes(d.routine,t).filter(k=>k!='rest'&&mine2.includes(k)).slice(0,2).forEach(k=>out.push('<span>'+RT[k][0]+' '+e(tl('Hoy'))+': '+e(tl(RT[k][1]))+'</span>'));
+ if(d.level&&d.level==prof.level)out.push('<span>📈 '+e(tl('Mismo nivel'))+'</span>');
+ if(d.schedule&&d.schedule==prof.schedule)out.push('<span>🕒 '+e(tl('Mismo horario'))+'</span>');return out}
+function showCommon(d){if(cmSeen.has(d.id))return;const L=common(d);if(!L.length)return;cmSeen.add(d.id);cmOff();
+ const o=document.createElement('div');o.className='cm';o.innerHTML='<b>✨ '+e(tl('Tenéis en común'))+'</b>'+L.map((x,i)=>x.replace('<span>','<span style="animation-delay:'+(.2+i*.12)+'s">')).join('');document.body.appendChild(o);cmT=setTimeout(cmOff,3700)}
 async function doSwipe(like){
  const d=deck[di];if(!d)return;
- {const sw=$('#sw');if(sw)sw.classList.add(like?'fr':'fl');if(like)burst();await new Promise(r=>setTimeout(r,300))}
+ {const sw=$('#sw');if(sw)sw.classList.add(like?'fr':'fl');cmOff();stamp(like);if(like)burst();await new Promise(r=>setTimeout(r,300))}
  const r=await sb.rpc('swipe',{p_target:d.id,p_like:like});
  if(r.error){renderCard();return msg('No se pudo guardar. Inténtalo de nuevo.')}
  const j=r.data||{};
@@ -556,7 +590,7 @@ function vbox(V){
 async function refV(){const r=await sb.rpc('my_verification'),b=$('#vb');if(b)b.outerHTML=vbox(r.data||[])}
 function compl(L){const it=[[mine.length>0,'Elige tu gimnasio'],[L.length>0,'Sube una foto haciendo deporte'],[!!prof.bio,'Escribe algo sobre ti'],[(prof.hobbies||[]).length>=3,'Elige al menos 3 hobbies'],[!!(prof.studies||prof.job),'Cuenta dónde estudias o trabajas'],[!!(prof.level&&prof.schedule),'Indica tu nivel y horario']];
  const n=it.filter(x=>x[0]).length,p=Math.round(n/it.length*100);
- return n==it.length?'':'<div class=box><b style="font-size:19px">Tu perfil está al '+p+'%</b><div class=bar style="margin:10px 0"><i style="width:'+p+'%"></i></div>'+it.map(x=>'<div style="padding:3px 0;color:'+(x[0]?'var(--c)':'var(--mut)')+'">'+(x[0]?'{{check:16}} ':'{{circle:16}} ')+x[1]+'</div>').join('')+'</div>'}
+ return n==it.length?'':'<div class=box><span class=pct data-p='+p+'>'+p+'%</span><b style="font-size:19px">Completa tu perfil</b><div class="bar cbar" style="margin:10px 0"><i style="width:'+p+'%"></i></div>'+it.map(x=>'<div style="padding:3px 0;color:'+(x[0]?'var(--c)':'var(--mut)')+'">'+(x[0]?'{{check:16}} ':'{{circle:16}} ')+x[1]+'</div>').join('')+'</div>'}
 const lvBar=l=>'<div class=lvt><span>'+e(tl(LV[l]))+'</span><span>'+LVP[l]+'%</span></div><div class=lvb><i style="width:'+LVP[l]+'%"></i></div>';
 function lvBox(){const l=prof.level;return '<div class=box id=lvbox><b>{{dumb:18}} Mi nivel</b><br><small>Así lo ven los demás sobre tu foto. Cámbialo cuando mejores.</small>'+(LV[l]?lvBar(l):'<div class=lvt><span>Sin nivel</span><span>0%</span></div><div class=lvb></div>')+'<div class=seg style="margin-top:12px">'+Object.keys(LV).map(k=>'<button class="'+(l==k?'on':'')+'" data-a=lvset data-v='+k+'>'+LV[k]+'</button>').join('')+'</div></div>'}
 const ZK=[[0,'Solo mi gimnasio'],[10,'10 km'],[25,'25 km (por defecto)'],[50,'50 km'],[100,'100 km'],[150,'150 km']];
@@ -575,9 +609,13 @@ async function tProf(){
  +compl(L)+lvBox()+rtBox()+'<div class=box><b>{{dumb:18}} Mi gimnasio</b><br>'+(mine.length?gyms.filter(g=>mine.includes(g.id)).map(g=>'<span class=tag>'+e(g.name)+'<button data-a=gdel data-v='+g.id+' aria-label="Quitar gimnasio">✕</button></span>').join(''):'<small>Aún ninguno.</small>')+'<small style="display:block;margin-top:6px">Solo puedes tener un gimnasio. Si eliges otro, sustituye al actual.</small>'+(opts?opts:'')+'</div>'
  +vbox(V)+'<div class=box><b>{{camera:18}} Tus fotos ('+L.length+'/6)</b><br><small>Solo fotos tuyas haciendo deporte (gimnasio o aire libre). La primera es tu foto principal: toca la estrella en otra para cambiarla.</small><div class=grid>'+L.map((x,i)=>`<div class=g style="background-image:url('${e(urls[x.path]||'')}')"><button class=xb data-a=delph data-id=${x.id} data-path="${e(x.path)}">{{x:14}}</button>${i==0?'<span class=mn>Principal</span>':`<button class=xb style="right:auto;left:5px" data-a=mainph data-id=${x.id}>{{star:14:currentColor}}</button>`}</div>`).join('')+(L.length<6?'<label class=g>{{plus:30}}<input id=pf type=file accept="image/*" multiple hidden></label>':'')+'</div></div>'
  +'<div class=box><b>{{heart:18}} Me interesan</b><div class=seg style="margin-top:8px">'+[['woman','Mujeres'],['man','Hombres'],['all','Todos']].map(g=>'<button class="'+((prof.interested_in||'all')==g[0]?'on':'')+'" data-a=setint data-v='+g[0]+'>'+g[1]+'</button>').join('')+'</div><small>Verás solo a esas personas, de todos los gimnasios. Se guarda al pulsar «Guardar perfil».</small></div><div class=box><b>{{edit:18}} Sobre ti</b><textarea id=bi maxlength=300 placeholder="Cuéntanos algo de ti">'+e(prof.bio||'')+'</textarea><input id=st maxlength=80 placeholder="¿Dónde has estudiado?" value="'+e(prof.studies||'')+'"><input id=jb maxlength=60 placeholder="¿A qué te dedicas?" value="'+e(prof.job||'')+'"><select id=sc>'+sel(SC,prof.schedule,'Cuándo entrenas')+'</select><div class=two><input id=ht type=number inputmode=numeric placeholder="Altura (cm)" value="'+(prof.height_cm||'')+'"><input id=wt type=number inputmode=numeric placeholder="Peso (kg)" value="'+(prof.weight_kg||'')+'"></div><small>Altura y peso son opcionales: solo se muestran si los rellenas.</small></div>'
+ +'<div class=box><b>{{msg:18}} Una pregunta sobre ti</b><br><small>Se ve en tu perfil y ayuda a empezar la conversación.</small><select id=pqs><option value="">Elige una pregunta</option>'+PQ.map((q,i)=>'<option value='+i+(prof.prompt_q===i?' selected':'')+'>'+q+'</option>').join('')+'</select><input id=pqa maxlength=80 placeholder="Tu respuesta" value="'+e(prof.prompt_a||'')+'"></div>'
  +'<div class=box><b>{{target:18}} Tus hobbies</b><br><small>Elige hasta 8 o añade los tuyos.</small><div id=hobs style="margin-top:8px">'+hobBox()+'</div></div>'
  +'<button class=big data-a=savebio>Guardar perfil</button>');
+ countUp();
 }
+function countUp(){const n=$('.pct'),b=$('.cbar i');if(!n||!b||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const p=+n.dataset.p,t0=performance.now();
+ const step=t=>{const k=Math.min(1,(t-t0)/1300),v=Math.round(p*(1-Math.pow(1-k,3))),c=v<40?'#e8402f':v<75?'#e99a12':'#22a35a';n.textContent=v+'%';n.style.color=c;b.style.width=v+'%';b.style.background=c;if(k<1&&n.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}
 const VAPID='BGV21BFAjAQz2SV6jJBnyIeiL9MCXkiKVDHnuH6yxiX3mQk06e0G8dKvByPWISqRO4WXo-gWJeiyi-iyszywF4Q';
 const u8=b=>{const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?'ahora':m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' d'};
@@ -976,7 +1014,7 @@ const act={
  async savebio(){const n=q=>{const x=parseInt($(q).value);return isNaN(x)?null:x},h=n('#ht'),w=n('#wt');
   if(h!==null&&(h<120||h>230))return msg('La altura debe estar entre 120 y 230 cm.');
   if(w!==null&&(w<30||w>250))return msg('El peso debe estar entre 30 y 250 kg.');
-  const o={bio:$('#bi').value.trim()||null,studies:$('#st').value.trim()||null,job:$('#jb').value.trim()||null,height_cm:h,weight_kg:w,schedule:$('#sc').value||null,hobbies:hb,interested_in:prof.interested_in||'all'};
+  const o={bio:$('#bi').value.trim()||null,studies:$('#st').value.trim()||null,job:$('#jb').value.trim()||null,height_cm:h,weight_kg:w,schedule:$('#sc').value||null,hobbies:hb,interested_in:prof.interested_in||'all',prompt_q:$('#pqs').value===''?null:+$('#pqs').value,prompt_a:$('#pqa').value.trim()||null};
   const r=await sb.from('profiles').update(o).eq('id',me.id);if(ok(r)){Object.assign(prof,o);await tProf();msg('Perfil guardado');window.scrollTo({top:0,behavior:'smooth'})}},
  chat:openChat,back(){tChats()},
  idea(d){const i=$('#mi');i.value=ch.sug[+d.v]||'';setMode();i.focus()},
